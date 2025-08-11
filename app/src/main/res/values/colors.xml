@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="card_blue">#5D86BD</color>
+    <color name="gray_900">#1F2937</color>
+    <color name="chip_bg">#D7D7D7</color>
+    <color name="color_title_populer_city">#8A8A8A</color>
+    <color name="system_dark">#2B2D2F</color>
+    <color name="card_home">#497ab9</color>
+</resources>

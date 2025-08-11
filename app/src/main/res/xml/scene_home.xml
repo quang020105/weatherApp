@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MotionScene xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:motion="http://schemas.android.com/apk/res-auto">
+
+    <!-- Transition: start -> end -->
+    <Transition
+        motion:constraintSetStart="@+id/start"
+        motion:constraintSetEnd="@+id/end"
+        motion:duration="0">  <!-- duration 0 vì tỉ lệ điều khiển bằng onSwipe -->
+        <OnSwipe
+            motion:touchAnchorId="@id/detailScroll"
+            motion:touchAnchorSide="top"
+            motion:dragDirection="dragUp"
+            />
+    </Transition>
+
+    <!-- START: header hiển thị đầy đủ (alpha = 1) -->
+    <ConstraintSet android:id="@+id/start">
+        <Constraint android:id="@id/weatherHeader">
+            <Layout
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                motion:layout_constraintTop_toTopOf="parent"
+                motion:layout_constraintStart_toStartOf="parent"
+                motion:layout_constraintEnd_toEndOf="parent"
+                motion:layout_constraintBottom_toTopOf="@id/detailScroll"/>
+            <PropertySet
+                motion:alpha="1"/>
+        </Constraint>
+
+        <Constraint android:id="@id/detailScroll">
+            <Layout
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                motion:layout_constraintTop_toBottomOf="@id/weatherHeader"
+                motion:layout_constraintStart_toStartOf="parent"
+                motion:layout_constraintEnd_toEndOf="parent"
+                motion:layout_constraintBottom_toBottomOf="parent"/>
+        </Constraint>
+    </ConstraintSet>
+
+    <!-- END: header mờ (alpha = 0) và dịch lên  -->
+    <ConstraintSet android:id="@+id/end">
+        <Constraint android:id="@id/weatherHeader">
+            <Layout
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                motion:layout_constraintTop_toTopOf="parent"
+                motion:layout_constraintStart_toStartOf="parent"
+                motion:layout_constraintEnd_toEndOf="parent"
+                motion:layout_constraintBottom_toTopOf="@id/detailScroll"/>
+            <!-- alpha giảm về 0 -->
+            <PropertySet
+                android:alpha="0"/>
+            <!-- dịch header lên 20% chiều cao (tạo cảm giác parallax) -->
+            <Transform
+                android:translationY="-60dp"/>
+        </Constraint>
+
+        <Constraint android:id="@id/detailScroll">
+            <Layout
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                motion:layout_constraintTop_toBottomOf="@id/weatherHeader"
+                motion:layout_constraintStart_toStartOf="parent"
+                motion:layout_constraintEnd_toEndOf="parent"
+                motion:layout_constraintBottom_toBottomOf="parent"/>
+        </Constraint>
+    </ConstraintSet>
+
+</MotionScene>

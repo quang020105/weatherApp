@@ -1,0 +1,128 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.jetbrains.kotlin.android)
+    //alias(libs.plugins.google.services)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.navigation.safeargs.kotlin)
+    id("kotlin-parcelize")
+    alias(libs.plugins.hilt.android)
+    id("kotlin-kapt")
+}
+
+android {
+    namespace = "com.example.weatherbasic"
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = "com.example.weatherbasic"
+        minSdk = 24
+        targetSdk = 35
+        versionCode = 1
+        versionName = "1.0"
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+    kotlinOptions {
+        jvmTarget = "11"
+    }
+
+    buildFeatures{
+        viewBinding = true
+        //noinspection DataBindingWithoutKapt
+        dataBinding = true
+    }
+}
+
+dependencies {
+
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.material)
+    implementation(libs.androidx.activity)
+    implementation(libs.androidx.constraintlayout)
+    implementation(libs.androidx.navigation.fragment.ktx)
+    implementation(libs.androidx.navigation.ui.ktx)
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.espresso.core)
+
+    //vẽ biểu đồ thời tiết
+    implementation (libs.mpandroidchart)
+
+    //work
+    implementation(libs.androidx.work.runtime)
+
+    // retrofit
+    implementation(libs.retrofit)
+    implementation(libs.converter.gson)
+
+    // kotlin coroutine extension for viewmodel class
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+
+    // navigation
+    implementation(libs.androidx.navigation.fragment.ktx)
+    implementation(libs.androidx.navigation.ui.ktx)
+    implementation(libs.androidx.navigation.runtime.ktx)
+
+    // room database
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.legacy.support.v4)
+    implementation(libs.support.annotations)
+    implementation(libs.androidx.gridlayout)
+    implementation(libs.hilt.android.testing)
+    implementation(libs.androidx.navigation.testing.android)
+    implementation(libs.androidx.junit.ktx)
+    annotationProcessor(libs.androidx.room.compiler)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
+
+    //cardView
+    implementation (libs.androidx.cardview)
+
+    // glide
+    implementation(libs.glide)
+
+    //hilt
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.android.compiler)
+
+    //test Unit
+    testImplementation (libs.robolectric.robolectric)
+    testImplementation(libs.junit)
+    testImplementation (libs.androidx.core.testing)
+    testImplementation (libs.kotlinx.coroutines.test)
+    testImplementation (libs.mockk)
+    testImplementation (libs.truth)
+
+    //test UI
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.core.test)
+    androidTestImplementation(libs.androidx.runner)
+    androidTestImplementation(libs.androidx.rules)
+    androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation(libs.androidx.espresso.contrib)
+    androidTestImplementation(libs.espresso.idling.resource)
+    androidTestImplementation(libs.androidx.navigation.testing)
+    androidTestImplementation(libs.truth)
+    debugImplementation(libs.androidx.fragment.testing)
+    implementation(libs.androidx.fragment.ktx)
+    androidTestImplementation(libs.hamcrest.library)
+
+    //chip
+    implementation (libs.flexbox)
+}
