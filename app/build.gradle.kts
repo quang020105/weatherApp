@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
@@ -7,6 +9,12 @@ plugins {
     id("kotlin-parcelize")
     alias(libs.plugins.hilt.android)
     id("kotlin-kapt")
+}
+
+//dùng để truy cập local.properties
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) load(f.inputStream())
 }
 
 android {
@@ -21,6 +29,13 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        //lấy apikey trong local.properties
+        buildConfigField ("String", "ACCUWEATHER_API_KEY", "\"${localProps.getProperty("ACCUWEATHER_API_KEY","")}\"")
+        //url thời tiết 12h tới
+        buildConfigField  ("String", "WEATHER_12h_URL", "\"http://dataservice.accuweather.com/\"")
+        //url thời tiết 5day tới
+        //buildConfigField  ("String", "WEATHER_5D_URL", "\"http://dataservice.accuweather.com/\"")
     }
 
     buildTypes {
@@ -41,10 +56,12 @@ android {
         jvmTarget = "11"
     }
 
+
     buildFeatures{
         viewBinding = true
         //noinspection DataBindingWithoutKapt
         dataBinding = true
+        buildConfig = true
     }
 }
 
@@ -125,4 +142,12 @@ dependencies {
 
     //chip
     implementation (libs.flexbox)
+
+    // Retrofit + Moshi + OkHttp
+    implementation (libs.converter.moshi)
+    implementation (libs.logging.interceptor)
+    implementation (libs.moshi)
+    ksp (libs.moshi.kotlin.codegen)
+    implementation (libs.converter.moshi)
+    implementation (libs.moshi.kotlin)
 }

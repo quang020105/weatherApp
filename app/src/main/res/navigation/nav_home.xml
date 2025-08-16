@@ -11,14 +11,14 @@
         android:label="fragment_home"
         tools:layout="@layout/fragment_home" >
         <action
-            android:id="@+id/action_homeFragment_to_locationManageFragment"
-            app:destination="@id/locationManageFragment" />
-        <action
             android:id="@+id/action_homeFragment_to_settingFragment"
             app:destination="@id/settingFragment" />
         <action
             android:id="@+id/action_homeFragment_to_weatherDetailFragment"
             app:destination="@id/weatherDetailFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_locationManageFragment"
+            app:destination="@id/locationManageFragment" />
     </fragment>
     <fragment
         android:id="@+id/locationManageFragment"

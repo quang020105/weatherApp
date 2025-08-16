@@ -3,6 +3,7 @@ agp = "8.8.2"
 cardview = "1.0.0"
 comGoogleDevtoolsKspGradlePlugin = "2.0.0-1.0.22"
 converterGson = "2.11.0"
+converterMoshi = "2.9.0"
 coreKtx = "1.16.0"
 coreTest = "1.5.0"
 coreTesting = "2.2.0"
@@ -29,11 +30,15 @@ kotlinGradlePlugin = "2.0.0"
 kotlinxCoroutinesTest = "1.7.3"
 legacySupportV4 = "1.0.0"
 lifecycleViewmodelKtx = "2.9.1"
+loggingInterceptor = "4.9.3"
 lottie = "6.1.0"
 material = "1.12.0"
 activity = "1.10.1"
 constraintlayout = "2.2.1"
 mockk = "1.13.5"
+moshi = "1.15.0"
+moshiKotlin = "1.14.0"
+moshiKotlinCodegen = "1.15.0"
 navigationFragmentKtx = "2.9.2"
 navigationTesting = "2.9.2"
 retrofit = "2.11.0"
@@ -76,6 +81,7 @@ androidx-runner = { module = "androidx.test:runner", version.ref = "runner" }
 androidx-work-runtime = { module = "androidx.work:work-runtime", version.ref = "workRuntime" }
 com-google-devtools-ksp-gradle-plugin = { module = "com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin", version.ref = "comGoogleDevtoolsKspGradlePlugin" }
 converter-gson = { module = "com.squareup.retrofit2:converter-gson", version.ref = "converterGson" }
+converter-moshi = { module = "com.squareup.retrofit2:converter-moshi", version.ref = "converterMoshi" }
 dagger-hilt-android-testing = { module = "com.google.dagger:hilt-android-testing" }
 espresso-idling-resource = { module = "androidx.test.espresso:espresso-idling-resource", version.ref = "espressoIdlingResource" }
 firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
@@ -94,11 +100,15 @@ androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "j
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version = "1.7.0" }
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlinGradlePlugin" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinxCoroutinesTest" }
+logging-interceptor = { module = "com.squareup.okhttp3:logging-interceptor", version.ref = "loggingInterceptor" }
 lottie = { module = "com.airbnb.android:lottie", version.ref = "lottie" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
 androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
 mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+moshi = { module = "com.squareup.moshi:moshi", version.ref = "moshi" }
+moshi-kotlin = { module = "com.squareup.moshi:moshi-kotlin", version.ref = "moshiKotlin" }
+moshi-kotlin-codegen = { module = "com.squareup.moshi:moshi-kotlin-codegen", version.ref = "moshiKotlinCodegen" }
 retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
 robolectric-robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectricVersion" }
 support-annotations = { group = "com.android.support", name = "support-annotations", version.ref = "supportAnnotations" }

@@ -19,7 +19,7 @@
         android:paddingEnd="20dp">
 
         <TextView
-            android:id="@+id/tvTemp"
+            android:id="@+id/txt_temp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center"
@@ -37,10 +37,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:barrierDirection="start"
-            app:constraint_referenced_ids="tvTemp" />
+            app:constraint_referenced_ids="txt_temp" />
 
         <TextView
-            android:id="@+id/tvCityName"
+            android:id="@+id/txt_city_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/margin_16"
@@ -60,9 +60,9 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/margin_8"
             android:src="@drawable/ic_location_pin"
-            app:layout_constraintBottom_toBottomOf="@+id/tvCityName"
-            app:layout_constraintStart_toEndOf="@+id/tvCityName"
-            app:layout_constraintTop_toTopOf="@id/tvCityName" />
+            app:layout_constraintBottom_toBottomOf="@+id/txt_city_name"
+            app:layout_constraintStart_toEndOf="@+id/txt_city_name"
+            app:layout_constraintTop_toTopOf="@id/txt_city_name" />
 
         <TextView
             android:id="@+id/tvCityDetail"

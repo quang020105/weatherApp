@@ -15,7 +15,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         android:background="@android:color/transparent"
-        app:cardBackgroundColor="#405D86BD"
+        app:cardBackgroundColor="#605D86BD"
         app:strokeWidth="0dp">
 
         <androidx.constraintlayout.widget.ConstraintLayout

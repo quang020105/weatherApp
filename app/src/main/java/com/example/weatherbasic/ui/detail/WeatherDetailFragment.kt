@@ -1,60 +1,62 @@
 package com.example.weatherbasic.ui.detail
 
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.activityViewModels
+import com.example.weatherbasic.BuildConfig
 import com.example.weatherbasic.R
+import com.example.weatherbasic.data.model.HourlyItem
+import com.example.weatherbasic.databinding.FragmentHomeBinding
+import com.example.weatherbasic.databinding.FragmentWeatherDetailBinding
+import com.example.weatherbasic.ui.WeatherSharedViewModel
+import com.example.weatherbasic.ui.chart.PercentChart
+import com.github.mikephil.charting.charts.LineChart
+import dagger.hilt.android.AndroidEntryPoint
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [WeatherDetailFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
+@AndroidEntryPoint
 class WeatherDetailFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
-    }
-
+    private var _binding: FragmentWeatherDetailBinding? = null
+    private val binding get() = _binding!!
+    private val sharedViewModel: WeatherSharedViewModel by activityViewModels()
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_weather_detail, container, false)
+    ): View {
+        _binding = FragmentWeatherDetailBinding.inflate(inflater, container, false)
+        binding.lifecycleOwner = viewLifecycleOwner
+        binding.viewModel = sharedViewModel
+        return binding.root
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment WeatherDetailFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            WeatherDetailFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
-            }
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        //setChart(view)
+        sharedViewModel.hourlyWeatherFlow.observe(viewLifecycleOwner){
+            Log.i("viewModel", "$it")
+        }
+
     }
+
+//    private fun setChart(view: View) {
+//        val hourlyData = listOf(
+//            HourlyItem("06:00", 27f, 20,R.drawable.ic_sunny, ""),
+//            HourlyItem("07:00", 29f,40, R.drawable.ic_rain),
+//            HourlyItem("08:00", 31f, 80,R.drawable.ic_sunny),
+//            HourlyItem("09:00", 28f, 70,R.drawable.ic_rain),
+//            HourlyItem("08:00", 30f,76, R.drawable.ic_sunny),
+//            HourlyItem("09:00", 28f, 90,R.drawable.ic_rain),
+//            HourlyItem("08:00", 30f, 100,R.drawable.ic_sunny),
+//            HourlyItem("09:00", 28f, 60,R.drawable.ic_rain),
+//            HourlyItem("08:00", 30f, 50,R.drawable.ic_sunny),
+//            HourlyItem("09:00", 28f,0, R.drawable.ic_rain)
+//            // ...
+//        )
+//        val lineChart = view.findViewById<LineChart>(R.id.lc_prob_rain)
+//        PercentChart.setupPercentChart(lineChart, hourlyData)
+//        binding.hfcForecastTemp.setHourlyData(hourlyData)
+//    }
 }

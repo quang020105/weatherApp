@@ -11,4 +11,9 @@
     <string name="desc_weather_icon">Icon thời tiết 5 ngày tới</string>
     <string name="title_forecast_5d">Dự báo 5 ngày</string>
     <string name="title_forecast_12h">Dự báo 12 giờ</string>
+    <string name="weather_icon">Icon thời tiết theo giờ hiện tại</string>
+    <string name="desc_buttun_add">Nút thêm thành phố</string>
+    <string name="title_loading">Đang tìm...</string>
+    <string name="title_not_found">Không tìm thấy kết quả!</string>
+    <string name="desc_pic_not_found">Biểu tượng không tìm thấy địa điểm</string>
 </resources>

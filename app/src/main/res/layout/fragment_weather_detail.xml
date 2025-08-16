@@ -1,171 +1,194 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/root"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/system_dark">
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Horizontal date selector (RecyclerView) -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvDates"
-        android:layout_width="0dp"
-        android:layout_height="56dp"
-        android:paddingStart="12dp"
-        android:paddingEnd="12dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="6dp"
-        android:orientation="horizontal"
-        android:clipToPadding="false"
-        />
+    <data>
 
-    <!-- Current date text -->
-    <TextView
-        android:id="@+id/tvFullDate"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="Thứ Sáu, ngày 24 tháng 11, 2023"
-        android:textSize="14sp"
-        android:textColor="@color/white"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        app:layout_constraintTop_toBottomOf="@id/rvDates"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        <variable
+            name="viewModel"
+            type="com.example.weatherbasic.ui.WeatherSharedViewModel" />
+    </data>
 
-    <!-- Top block: temperature big + small icons row -->
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/topTempBlock"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="@dimen/margin_8"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvFullDate">
+        android:id="@+id/root"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/system_dark"
+        android:fitsSystemWindows="true"
+        tools:context=".ui.detail.WeatherDetailFragment">
 
-        <!-- Left: big temp -->
 
-        <!-- Right: weather icon + unit toggle -->
-
-        <LinearLayout
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvDates"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_marginTop="6dp"
+            android:clipToPadding="false"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            app:layout_constraintTop_toTopOf="parent"
+            tools:listitem="@layout/item_day" />
+
+        <!-- Current date text -->
+        <TextView
+            android:id="@+id/txt_full_date"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="Thứ Sáu, ngày 24 tháng 11, 2023"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/rvDates" />
+
+        <!-- Top block: temperature big + small icons row -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/topTempBlock"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="@dimen/margin_8"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/txt_full_date">
+
 
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:orientation="vertical"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
 
-                <TextView
-                    android:id="@+id/tvTempPrimary"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="29°"
-                    android:textSize="@dimen/font_size_36sp" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/txt_temp_primary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="29°"
+                        android:textSize="@dimen/font_size_36sp" />
+
+                    <TextView
+                        android:id="@+id/txt_temp_secondary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="19°"
+                        android:textSize="18sp" />
+
+                </LinearLayout>
 
                 <TextView
-                    android:id="@+id/tvTempSecondary"
+                    android:id="@+id/tvWeatherPhrase"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:text="19°"
-                    android:textSize="18sp" />
-
+                    android:layout_marginTop="6dp"
+                    android:text="Mây từng đợt"
+                    android:textSize="13sp" />
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/tvWeatherPhrase"
-                android:layout_width="wrap_content"
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        <!-- Temperature LineChart -->
+        <com.example.weatherbasic.ui.chart.HourlyForecastChart
+            android:id="@+id/hfc_forecast_temp"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="@dimen/margin_12"
+            app:hourlyTemp="@{viewModel.hourlyWeatherFlow}"
+            android:layout_marginEnd="@dimen/margin_12"
+            android:layout_marginBottom="@dimen/margin_16"
+            app:layout_constraintBottom_toTopOf="@+id/guideline6"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/topTempBlock" />
+
+        <!-- Label for precipitation -->
+        <TextView
+            android:id="@+id/tvPrecipLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Khả năng có mưa"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="@+id/hfc_forecast_temp"
+            app:layout_constraintTop_toTopOf="@+id/guideline6" />
+
+        <!-- Precipitation small chart (BarChart) -->
+
+        <!-- Daily summary card -->
+
+        <com.github.mikephil.charting.charts.LineChart
+            android:id="@+id/lc_prob_rain"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="@dimen/margin_8"
+            android:layout_marginBottom="@dimen/margin_16"
+            app:hourlyProbRain="@{viewModel.hourlyWeatherFlow}"
+            app:layout_constraintBottom_toTopOf="@+id/cardSummary"
+            app:layout_constraintEnd_toEndOf="@+id/hfc_forecast_temp"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="@+id/tvPrecipLabel"
+            app:layout_constraintTop_toBottomOf="@id/tvPrecipLabel"
+            app:layout_constraintVertical_bias="0.431" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardSummary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="12dp"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="12dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="Mây từng đợt"
-                android:textSize="13sp" />
-        </LinearLayout>
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:id="@+id/tvSummaryTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tóm tắt hàng ngày"
+                    android:textColor="@color/black"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/tvSummary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Nhiệt độ thấp nhất của Thứ Sáu sẽ là 19°, từ 05:00..."
+                    android:textColor="@color/black"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideline6"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.55" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-
-    <!-- Temperature LineChart -->
-    <com.github.mikephil.charting.charts.LineChart
-        android:id="@+id/lineChartTemp"
-        android:layout_width="0dp"
-        android:layout_height="200dp"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="12dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/topTempBlock" />
-
-    <!-- Label for precipitation -->
-    <TextView
-        android:id="@+id/tvPrecipLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Khả năng có mưa"
-        android:textColor="@color/white"
-        android:textSize="16sp"
-        app:layout_constraintTop_toBottomOf="@id/lineChartTemp"
-        app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="12dp"/>
-
-    <!-- Precipitation small chart (BarChart) -->
-    <com.github.mikephil.charting.charts.BarChart
-        android:id="@+id/barChartPrecip"
-        android:layout_width="0dp"
-        android:layout_height="120dp"
-        app:layout_constraintTop_toBottomOf="@id/tvPrecipLabel"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="12dp"
-        android:layout_marginTop="6dp"/>
-
-    <!-- Daily summary card -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardSummary"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/barChartPrecip"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_margin="12dp"
-        app:cardCornerRadius="12dp"
-        app:cardBackgroundColor="@color/white">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="12dp">
-
-            <TextView
-                android:id="@+id/tvSummaryTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Tóm tắt hàng ngày"
-                android:textColor="@color/black"
-                android:textSize="16sp" />
-
-            <TextView
-                android:id="@+id/tvSummary"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Nhiệt độ thấp nhất của Thứ Sáu sẽ là 19°, từ 05:00..."
-                android:textColor="@color/black"
-                android:layout_marginTop="8dp"
-                android:textSize="14sp"/>
-        </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
