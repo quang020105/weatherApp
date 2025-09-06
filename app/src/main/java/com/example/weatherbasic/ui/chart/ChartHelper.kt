@@ -3,13 +3,12 @@ package com.example.weatherbasic.ui.chart
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.Color
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import androidx.annotation.DrawableRes
 import androidx.core.content.ContextCompat
 import com.example.weatherbasic.R
-import com.example.weatherbasic.data.model.HourlyItem
+import com.example.weatherbasic.data.source.local.entity.HourlyEntity
 import com.example.weatherbasic.ui.chart.converter.mapResIdsToDrawables
 import com.github.mikephil.charting.charts.LineChart
 import com.github.mikephil.charting.components.XAxis
@@ -41,7 +40,7 @@ object ChartHelper {
         }
     }
 
-    fun setupHourlyChart(chart: LineChart, data: List<HourlyItem>) {
+    fun setupHourlyChart(chart: LineChart, data: List<HourlyEntity>) {
         val context = chart.context
         val resources = chart.context.resources
         val hourLabels = data.map { it.timeLabel }

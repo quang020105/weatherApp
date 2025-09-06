@@ -5,7 +5,7 @@ import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.widget.FrameLayout
 import com.example.weatherbasic.R
-import com.example.weatherbasic.data.model.HourlyItem
+import com.example.weatherbasic.data.source.local.entity.HourlyEntity
 import com.github.mikephil.charting.charts.LineChart
 
 
@@ -23,7 +23,7 @@ class HourlyForecastChart @JvmOverloads constructor(
         chart = v.findViewById(R.id.lc_hourly)
     }
 
-    fun setHourlyData(data: List<HourlyItem>) {
+    fun setHourlyData(data: List<HourlyEntity>) {
         ChartHelper.setupHourlyChart(chart, data)
     }
 

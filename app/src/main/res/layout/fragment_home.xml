@@ -17,17 +17,65 @@
         tools:context=".ui.home.HomeFragment">
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/weatherHeader"
+            android:id="@+id/weather_header"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:background="@drawable/bg_cloud">
 
+            <!-- đặt ngay đầu các children trong weatherHeader -->
+            <ImageView
+                android:id="@+id/bg_img_home"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:scaleType="centerCrop"
+                android:contentDescription="@null"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <View
+                android:id="@+id/bg_tint"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@android:color/transparent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+
+            <com.airbnb.lottie.LottieAnimationView
+                android:id="@+id/lt_weather"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:lottie_autoPlay="true"
+                app:lottie_loop="true"
+                app:lottie_rawRes="@raw/rain_loop"
+                tools:visibility="gone" />
+
+            <com.example.weatherbasic.ui.custombg.RainView
+                android:id="@+id/rain_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:visibility="gone" />
 
             <TextView
                 android:id="@+id/txt_location"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="TextView"
+                android:text="@{viewModel.cityWeatherFlow.cityName}"
+                tools:text="Hà nội"
                 android:textSize="@dimen/font_size_20sp"
                 android:textColor="@color/white"
                 app:layout_constraintBottom_toTopOf="@+id/txt_temperature"
@@ -37,7 +85,9 @@
                 android:id="@+id/txt_temp_fluctuation"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="TextView"
+                app:minTemp="@{viewModel.cityWeatherFlow.minTempC}"
+                app:maxTemp="@{viewModel.cityWeatherFlow.maxTemp}"
+                app:weatherText="@{viewModel.cityWeatherFlow.weatherText}"
                 android:textColor="@color/white"
                 android:textSize="@dimen/font_size_20sp"
                 app:layout_constraintStart_toStartOf="@+id/txt_temperature"
@@ -48,7 +98,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:text="33°"
+                android:text='@{String.valueOf((int)viewModel.cityWeatherFlow.currentTempC) + "°"}'
+                tools:text="33"
                 android:textColor="@android:color/white"
                 android:textSize="@dimen/font_size_temperature"
                 app:layout_constraintBottom_toTopOf="@+id/guideline"
@@ -80,7 +131,7 @@
             android:layout_gravity="bottom"
             android:clipToPadding="false"
             android:paddingTop="16dp"
-            app:layout_anchor="@+id/weatherHeader"
+            app:layout_anchor="@+id/weather_header"
             app:layout_anchorGravity="center"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
@@ -118,18 +169,18 @@
                         app:cardBackgroundColor="#605D86BD"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
-                        app:strokeWidth="0dp"
                         app:cardPreventCornerOverlap="false"
-                        app:cardUseCompatPadding="false">
+                        app:cardUseCompatPadding="false"
+                        app:strokeWidth="0dp">
 
                         <androidx.recyclerview.widget.RecyclerView
                             android:id="@+id/rcv_forecast_12h"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            app:resource="@{viewModel.hourlyWeatherFlow}"
-                            app:onItemClick="@{(item) -> fragment.onHourlyItemClick(item)}"
                             android:orientation="horizontal"
                             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                            app:onItemClick="@{(item) -> fragment.onHourlyItemClick(item)}"
+                            app:resource="@{viewModel.hourlyWeatherFlow}"
                             tools:listitem="@layout/item_hourly_weather" />
 
                     </com.google.android.material.card.MaterialCardView>
@@ -139,10 +190,10 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:textColor="@color/white"
                         android:background="@drawable/bg_button_rounded_content"
                         android:contentDescription="@string/desc_show_detail_hourly"
-                        android:text="@string/action_detail" />
+                        android:text="@string/action_detail"
+                        android:textColor="@color/white" />
 
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/card_forecast_5d"
@@ -150,10 +201,10 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:padding="8dp"
-                        app:cardCornerRadius="12dp"
-                        app:strokeWidth="0dp"
                         app:cardBackgroundColor="#605D86BD"
-                        app:cardElevation="0dp">
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="0dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -177,6 +228,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:nestedScrollingEnabled="false"
+                                app:dailyData="@{viewModel.dailyWeatherFlow}"
                                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                                 tools:listitem="@layout/item_forecast_day" />
 

@@ -3,7 +3,7 @@ package com.example.weatherbasic.ui.chart
 import android.graphics.Color
 import androidx.core.content.ContextCompat
 import com.example.weatherbasic.R
-import com.example.weatherbasic.data.model.HourlyItem
+import com.example.weatherbasic.data.source.local.entity.HourlyEntity
 import com.github.mikephil.charting.charts.LineChart
 import com.github.mikephil.charting.components.XAxis
 import com.github.mikephil.charting.components.YAxis
@@ -11,7 +11,6 @@ import com.github.mikephil.charting.data.Entry
 import com.github.mikephil.charting.data.LineData
 import com.github.mikephil.charting.data.LineDataSet
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
-import com.github.mikephil.charting.formatter.PercentFormatter
 import com.github.mikephil.charting.formatter.ValueFormatter
 import kotlin.math.roundToInt
 
@@ -24,7 +23,7 @@ object PercentChart {
         }
     }
 
-    fun setupPercentChart(chart: LineChart, hourlyData: List<HourlyItem>) {
+    fun setupPercentChart(chart: LineChart, hourlyData: List<HourlyEntity>) {
         val ctx = chart.context
         val res = ctx.resources
 

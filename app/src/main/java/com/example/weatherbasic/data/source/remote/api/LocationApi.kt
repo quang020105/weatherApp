@@ -3,6 +3,7 @@ package com.example.weatherbasic.data.source.remote.api
 import com.example.weatherbasic.data.source.remote.dto.LocationDto
 import retrofit2.Response
 import retrofit2.http.GET
+import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface LocationApi {
@@ -10,5 +11,15 @@ interface LocationApi {
     suspend fun searchCities(
         @Query("q") query: String,
         @Query("language") language: String? = "en-us"
-    ):Response<List<LocationDto>>
+    ): Response<List<LocationDto>>
+
+    @GET("locations/v1/cities/geoposition/search")
+    suspend fun getLocationKeyByLatLon(
+        @Query("q") query: String
+    ): Response<LocationDto>
+
+    @GET("locations/v1/{key}")
+    suspend fun getLocationByKey(
+        @Path("key") key: String
+    ): Response<LocationDto>
 }

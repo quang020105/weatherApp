@@ -1,17 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout  xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <data>
+        <import type="android.view.View"/>
         <variable
             name="cityData"
-            type="com.example.weatherbasic.data.model.City" />
+            type="com.example.weatherbasic.data.source.local.entity.CityEntity" />
     </data>
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="@dimen/margin_16">
 
-        <!-- Tên thành phố -->
+        <TextView
+            android:id="@+id/txt_added"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/title_added"
+            android:textColor="@color/tint_add"
+            android:visibility="@{cityData.saved ? View.VISIBLE : View.GONE}"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_add_city"
+            app:layout_constraintEnd_toEndOf="@+id/btn_add_city"
+            app:layout_constraintTop_toTopOf="@+id/btn_add_city" />
+
         <TextView
             android:id="@+id/txt_city_name"
             android:layout_width="0dp"
@@ -46,6 +58,7 @@
             android:contentDescription="@string/desc_buttun_add"
             android:src="@drawable/ic_add"
             app:tint="@color/tint_add"
+            android:visibility="@{cityData.saved ? View.GONE : View.VISIBLE}"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />

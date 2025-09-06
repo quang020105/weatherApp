@@ -1,11 +1,11 @@
-package com.example.weatherbasic.data.model
+package com.example.weatherbasic.data.source.local.entity
 
 import androidx.annotation.DrawableRes
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
 @Entity(tableName = "hourly_forecast")
-data class HourlyItem(
+data class HourlyEntity(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
     var locationKey: String = "",

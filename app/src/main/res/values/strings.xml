@@ -16,4 +16,9 @@
     <string name="title_loading">Đang tìm...</string>
     <string name="title_not_found">Không tìm thấy kết quả!</string>
     <string name="desc_pic_not_found">Biểu tượng không tìm thấy địa điểm</string>
+    <string name="title_added">Đã thêm ✔</string>
+    <string name="format_temp">%s  %d° / %d°</string>
+    <string name="action_delete_cities_forecast">Xóa các thành phố</string>
+    <string name="title_location_manager">Quản lý thành phố</string>
+    <string name="title_location_manager_selected">Đã chọn %d thành phố</string>
 </resources>

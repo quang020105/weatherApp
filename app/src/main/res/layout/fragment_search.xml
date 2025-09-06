@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
     <data>
+        <import type="com.example.weatherbasic.data.source.local.entity.CityEntity"/>
         <variable
             name="viewModel"
             type="com.example.weatherbasic.ui.search.SearchCitiesViewModel" />
@@ -85,6 +86,7 @@
             android:paddingStart="12dp"
             android:paddingEnd="12dp"
             app:citiesSearchData="@{viewModel.result}"
+            app:viewModel="@{viewModel}"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="@+id/lo_search"

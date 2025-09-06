@@ -16,7 +16,7 @@
 
     <!-- START: header hiển thị đầy đủ (alpha = 1) -->
     <ConstraintSet android:id="@+id/start">
-        <Constraint android:id="@id/weatherHeader">
+        <Constraint android:id="@id/weather_header">
             <Layout
                 android:layout_width="0dp"
                 android:layout_height="0dp"
@@ -32,7 +32,7 @@
             <Layout
                 android:layout_width="0dp"
                 android:layout_height="0dp"
-                motion:layout_constraintTop_toBottomOf="@id/weatherHeader"
+                motion:layout_constraintTop_toBottomOf="@id/weather_header"
                 motion:layout_constraintStart_toStartOf="parent"
                 motion:layout_constraintEnd_toEndOf="parent"
                 motion:layout_constraintBottom_toBottomOf="parent"/>
@@ -41,7 +41,7 @@
 
     <!-- END: header mờ (alpha = 0) và dịch lên  -->
     <ConstraintSet android:id="@+id/end">
-        <Constraint android:id="@id/weatherHeader">
+        <Constraint android:id="@id/weather_header">
             <Layout
                 android:layout_width="0dp"
                 android:layout_height="0dp"
@@ -61,7 +61,7 @@
             <Layout
                 android:layout_width="0dp"
                 android:layout_height="0dp"
-                motion:layout_constraintTop_toBottomOf="@id/weatherHeader"
+                motion:layout_constraintTop_toBottomOf="@id/weather_header"
                 motion:layout_constraintStart_toStartOf="parent"
                 motion:layout_constraintEnd_toEndOf="parent"
                 motion:layout_constraintBottom_toBottomOf="parent"/>

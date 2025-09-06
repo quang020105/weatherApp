@@ -150,4 +150,18 @@ dependencies {
     ksp (libs.moshi.kotlin.codegen)
     implementation (libs.converter.moshi)
     implementation (libs.moshi.kotlin)
+
+    // dịch vụ vị trí
+    implementation (libs.play.services.location)
+
+    // Activity KTX for ActivityResult API
+    implementation (libs.androidx.activity.ktx)
+    //dataStore
+    implementation (libs.androidx.datastore.preferences)
+
+    // Swipe refresh
+    implementation (libs.androidx.swiperefreshlayout)
+
+    //lottie
+    implementation (libs.lottie)
 }

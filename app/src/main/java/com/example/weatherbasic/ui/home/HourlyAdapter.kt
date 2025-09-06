@@ -5,20 +5,20 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.example.weatherbasic.data.model.HourlyItem
+import com.example.weatherbasic.data.source.local.entity.HourlyEntity
 import com.example.weatherbasic.databinding.ItemHourlyWeatherBinding
 
 class HourlyAdapter(
-    private val onClick: ((HourlyItem) -> Unit)? = null
-) : ListAdapter<HourlyItem, HourlyAdapter.HourlyVH>(DIFF) {
+    private val onClick: ((HourlyEntity) -> Unit)? = null
+) : ListAdapter<HourlyEntity, HourlyAdapter.HourlyVH>(DIFF) {
 
     companion object {
-        private val DIFF = object : DiffUtil.ItemCallback<HourlyItem>() {
-            override fun areItemsTheSame(oldItem: HourlyItem, newItem: HourlyItem): Boolean {
+        private val DIFF = object : DiffUtil.ItemCallback<HourlyEntity>() {
+            override fun areItemsTheSame(oldItem: HourlyEntity, newItem: HourlyEntity): Boolean {
                 return oldItem.timeLabel == newItem.timeLabel
             }
 
-            override fun areContentsTheSame(oldItem: HourlyItem, newItem: HourlyItem): Boolean {
+            override fun areContentsTheSame(oldItem: HourlyEntity, newItem: HourlyEntity): Boolean {
                 return oldItem == newItem
             }
         }
@@ -34,7 +34,7 @@ class HourlyAdapter(
     }
 
     inner class HourlyVH(private val binding: ItemHourlyWeatherBinding) : RecyclerView.ViewHolder(binding.root) {
-        fun bind(item: HourlyItem) {
+        fun bind(item: HourlyEntity) {
             binding.hourlyData = item
             binding.root.setOnClickListener {
                 onClick?.invoke(item)

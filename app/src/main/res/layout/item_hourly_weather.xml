@@ -4,7 +4,7 @@
     <data>
         <variable
             name="hourlyData"
-            type="com.example.weatherbasic.data.model.HourlyItem" />
+            type="com.example.weatherbasic.data.source.local.entity.HourlyEntity" />
     </data>
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="wrap_content"

@@ -4,7 +4,6 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-
         <variable
             name="viewModel"
             type="com.example.weatherbasic.ui.WeatherSharedViewModel" />
@@ -41,7 +40,7 @@
             android:layout_height="wrap_content"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
-            android:text="Thứ Sáu, ngày 24 tháng 11, 2023"
+            app:firstDailyFullDate="@{viewModel.dailyWeatherFlow}"
             android:textColor="@color/white"
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
@@ -78,7 +77,8 @@
                         android:id="@+id/txt_temp_primary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="29°"
+                        android:text='@{String.valueOf((int)viewModel.cityWeatherFlow.maxTemp) + "°"}'
+                        tools:text="29"
                         android:textSize="@dimen/font_size_36sp" />
 
                     <TextView
@@ -86,7 +86,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
-                        android:text="19°"
+                        android:text='@{String.valueOf((int)viewModel.cityWeatherFlow.minTempC) + "°"}'
+                        tools:text="12"
                         android:textSize="18sp" />
 
                 </LinearLayout>
@@ -96,7 +97,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="Mây từng đợt"
+                    tools:text="Mây từng đợt"
+                    android:text="@{viewModel.cityWeatherFlow.weatherText}"
                     android:textSize="13sp" />
             </LinearLayout>
 

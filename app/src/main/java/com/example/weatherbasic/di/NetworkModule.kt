@@ -1,9 +1,14 @@
 package com.example.weatherbasic.di
 
 import com.example.weatherbasic.BuildConfig
+import com.example.weatherbasic.data.source.DataSource
 import com.example.weatherbasic.data.source.remote.ApiKeyInterceptor
+import com.example.weatherbasic.data.source.remote.api.CurrentConditionApi
 import com.example.weatherbasic.data.source.remote.api.LocationApi
+import com.example.weatherbasic.data.source.remote.api.WeatherDailyApi
 import com.example.weatherbasic.data.source.remote.api.WeatherHourApi
+import com.example.weatherbasic.data.source.repository.WeatherRepository
+import com.example.weatherbasic.data.source.repository.WeatherRepositoryImpl
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import dagger.Module
@@ -51,9 +56,6 @@ object NetworkModule {
             .writeTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
             .build()
 
-//    @Provides @Singleton
-//    fun provideMoshi(): Moshi = Moshi.Builder().build()
-
     @Provides @Singleton
     fun provideMoshi():Moshi =
         Moshi.Builder()
@@ -76,4 +78,12 @@ object NetworkModule {
     @Provides @Singleton
     fun provideLocationApi(retrofit: Retrofit): LocationApi =
         retrofit.create(LocationApi::class.java)
+
+    @Provides @Singleton
+    fun provideWeatherDailyApi(retrofit: Retrofit): WeatherDailyApi =
+        retrofit.create(WeatherDailyApi::class.java)
+
+    @Provides @Singleton
+    fun provideCurrentConditionApi(retrofit: Retrofit): CurrentConditionApi =
+        retrofit.create(CurrentConditionApi::class.java)
 }
