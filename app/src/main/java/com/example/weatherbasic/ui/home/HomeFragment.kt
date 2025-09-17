@@ -1,32 +1,41 @@
 package com.example.weatherbasic.ui.home
 
 import android.Manifest
-import android.content.Context
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.os.Looper
 import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
+import android.view.Menu
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import androidx.core.graphics.ColorUtils
+import androidx.core.widget.NestedScrollView
 import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.LinearLayoutManager
-import com.airbnb.lottie.LottieAnimationView
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.WorkManager
+import com.bumptech.glide.Glide
+import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
 import com.example.weatherbasic.R
+import com.example.weatherbasic.background.WeatherSyncWorker
+import com.example.weatherbasic.background.WorkScheduler
 import com.example.weatherbasic.data.source.local.entity.HourlyEntity
 import com.example.weatherbasic.databinding.FragmentHomeBinding
+import com.example.weatherbasic.notification.NotificationHelper
 import com.example.weatherbasic.ui.WeatherSharedViewModel
 import com.example.weatherbasic.ui.extensions.setUpMenu
+import com.example.weatherbasic.utils.UiAdaptiveUtils
 import com.example.weatherbasic.utils.WeatherBgUtils
-import com.example.weatherbasic.utils.WeatherBgUtils.animateGradientBackground
 import com.example.weatherbasic.utils.WeatherBgUtils.crossfadeToDrawable
-import com.example.weatherbasic.utils.WeatherBgUtils.tempToGradientColors
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationCallback
 import com.google.android.gms.location.LocationRequest
@@ -34,36 +43,59 @@ import com.google.android.gms.location.LocationResult
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.launch
 
 
 class HomeFragment : Fragment() {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
     private val sharedViewModel: WeatherSharedViewModel by activityViewModels()
+    private val homeViewModel: HomeViewModel by viewModels()
     private val navController: NavController by lazy { findNavController() }
 
     private lateinit var fusedLocationClient: FusedLocationProviderClient
     private lateinit var locationRequest: LocationRequest
     private lateinit var locationCallback: LocationCallback
 
-    // để lưu màu gradient hiện tại (start colors)
-    private var currentGradColors: IntArray = intArrayOf(
-        // mặc định: fallback màu (xanh đậm -> xanh nhạt)
-        ColorUtils.HSLToColor(floatArrayOf(210f, 0.6f, 0.35f)),
-        ColorUtils.HSLToColor(floatArrayOf(200f, 0.6f, 0.20f))
-    )
-
+    //xin quyền lấy vị trí
     private val permissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { perms ->
             val fineGranted = perms[Manifest.permission.ACCESS_FINE_LOCATION] ?: false
             val coarseGranted = perms[Manifest.permission.ACCESS_COARSE_LOCATION] ?: false
-            if(fineGranted || coarseGranted){
+            if (fineGranted || coarseGranted) {
                 fetchDeviceLocationIfNeeded()
             } else {
                 Log.d("HomeFragment", "Location permission denied")
             }
-
         }
+
+    //xin quyền thông báo
+    private val notificationLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()){granted ->
+        if(granted){
+            //bật trạng thái thông báo
+            homeViewModel.setNotificationStatus(!homeViewModel.notificationStatus.value!!)
+            //khởi tạo workManager
+            WorkScheduler.schedulePeriodicWork(requireContext())
+            Snackbar.make(
+                binding.root,
+                "Thông báo đã được bật",
+                Snackbar.LENGTH_LONG
+            ).show()
+        } else {
+            //nếu user chặn vĩnh viễn thì thông báo phải vào cài đặt để bật
+            if(!shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)){
+                Snackbar.make(
+                    binding.root,
+                    "Thông báo đang bị tắt. Bạn hãy vào cài đặt để mở thông báo",
+                    Snackbar.LENGTH_LONG
+                ).show()
+            } else {
+                // user chỉ từ chối tạm thời
+                Snackbar.make(binding.root, "Bạn đã từ chối cấp quyền thông báo, \nHãy bật để nhận thông báo mới nhất về thời tiết", Snackbar.LENGTH_SHORT).show()
+            }
+        }
+
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -99,9 +131,48 @@ class HomeFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        setUpScrollChange()
         setMenu()
         setUpView()
         setUpBackGround()
+        debugWork()
+    }
+
+    private fun debugWork() {
+        // tạo request one-time
+        val req = OneTimeWorkRequestBuilder<WeatherSyncWorker>().build()
+// enqueue
+        WorkManager.getInstance(requireContext()).enqueue(req)
+        Log.d("DEBUG_WORK", "OneTimeWorkRequest enqueued id=${req.id}")
+
+// observe trạng thái bằng LiveData
+        WorkManager.getInstance(requireContext()).getWorkInfoByIdLiveData(req.id)
+            .observe(viewLifecycleOwner, Observer { info ->
+                if (info == null) return@Observer
+                Log.d("DEBUG_WORK", "WorkInfo id=${info.id} state=${info.state} runAttempt=${info.runAttemptCount} output=${info.outputData}")
+                // nếu FAILED hoặc CANCELLED, log thêm reason (nếu có) trong logcat
+            })
+    }
+
+    //nếu trượt lên 100dp thì sẽ ẩn text trong weatherHeader
+    private fun setUpScrollChange() {
+        binding.detailScroll.viewTreeObserver.addOnGlobalLayoutListener {
+            binding.detailScroll.setOnScrollChangeListener { _: NestedScrollView?, _, scrollY, _, _ ->
+                if (scrollY >= 300) {
+                    if (binding.txtTempFluctuation.visibility == View.VISIBLE) {
+                        binding.txtTempFluctuation.visibility = View.INVISIBLE
+                        binding.txtTemperature.visibility = View.INVISIBLE
+                        binding.txtLocation.visibility = View.INVISIBLE
+                    }
+                } else {
+                    if (binding.txtLocation.visibility != View.VISIBLE) {
+                        binding.txtLocation.visibility = View.VISIBLE
+                        binding.txtTemperature.visibility = View.VISIBLE
+                        binding.txtTempFluctuation.visibility = View.VISIBLE
+                    }
+                }
+            }
+        }
     }
 
     private fun setUpBackGround() {
@@ -112,9 +183,12 @@ class HomeFragment : Fragment() {
             val conditionText = cityWeather.weatherText
             val isDayTime = cityWeather.isDayTime
             //chuyển weatherText thành ảnh
-            val bgRes = WeatherBgUtils.pickBackGroundForWeather(conditionText, isDayTime = isDayTime)
+            val bgRes =
+                WeatherBgUtils.pickBackGroundForWeather(conditionText, isDayTime = isDayTime)
             //set background image
-            binding.bgImgHome.crossfadeToDrawable(bgRes)
+            //binding.bgImgHome.crossfadeToDrawable(bgRes)
+
+            Glide.with(this).load(bgRes).transition(DrawableTransitionOptions.withCrossFade(400)).into(binding.bgImgHome)
 
             // compute target colors
             //val (topColor, bottomColor) = tempToGradientColors(temp.toFloat())
@@ -127,8 +201,14 @@ class HomeFragment : Fragment() {
 //            }
 
             // show/hide rain view & lottie depending on conditionText
-            val isRain = conditionText.contains("Mưa", ignoreCase = true) || conditionText.contains("mưa", ignoreCase = true)
-            val isSnow = conditionText.contains("Tuyết", ignoreCase = true ) ||  conditionText.contains("tuyết", ignoreCase = true)
+            val isRain = conditionText.contains("Mưa", ignoreCase = true) || conditionText.contains(
+                "mưa",
+                ignoreCase = true
+            )
+            val isSnow = conditionText.contains(
+                "Tuyết",
+                ignoreCase = true
+            ) || conditionText.contains("tuyết", ignoreCase = true)
 
 
             //rainView để tùy chỉnh mưa
@@ -149,6 +229,29 @@ class HomeFragment : Fragment() {
                 else -> null
             }
             WeatherBgUtils.playLottie(binding.ltWeather, lottieRes)
+
+            //set màu cho các view
+//            UiAdaptiveUtils.adaptUiColorsForBackground(
+//                resources,
+//                bgRes,
+//                bgImageView = binding.bgImgHome,
+//                tintView = binding.bgTint,
+//                textViews = listOf(
+//                    binding.txtLocation,
+//                    binding.txtTempFluctuation,
+//                    binding.txtTemperature
+//                ),
+//                icons = listOf(),
+//                cards = listOf(
+//                    binding.cardForecast5d,
+//                    binding.cardForecast12h,
+//                    binding.cardUv,
+//                    binding.cardWind,
+//                    binding.cardHumidity,
+//                    binding.cardVisibility,
+//                    binding.cardRealFeelTemp
+//                )
+//            )
         }
     }
 
@@ -161,9 +264,9 @@ class HomeFragment : Fragment() {
             Log.d("lastKey", "selectedKey: ${sharedViewModel.selectedKey.value}")
             if (sharedViewModel.selectedKey.value.isNullOrEmpty()) {
                 sharedViewModel.loadLastSelectedKeyIfEmpty()
-                sharedViewModel.selectedKey.observe(viewLifecycleOwner){key ->
+                sharedViewModel.selectedKey.observe(viewLifecycleOwner) { key ->
                     //nếu vẫn chưa có key thì check quyền để lấy key theo vị trí hiện tại
-                    if(key.isNullOrEmpty()){
+                    if (key.isNullOrEmpty()) {
                         Log.d("loadKeyByLatLon", "check permission")
                         checkLocationPermissionAndFetch()
                     }
@@ -172,35 +275,63 @@ class HomeFragment : Fragment() {
         }
     }
 
-    private fun checkLocationPermissionAndFetch(){
-        val fine = ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION)
-        val coarse = ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_COARSE_LOCATION)
-        if(fine == PackageManager.PERMISSION_GRANTED || coarse == PackageManager.PERMISSION_GRANTED){
+
+    private fun checkLocationPermissionAndFetch() {
+        val fine = ContextCompat.checkSelfPermission(
+            requireContext(),
+            Manifest.permission.ACCESS_FINE_LOCATION
+        )
+        val coarse = ContextCompat.checkSelfPermission(
+            requireContext(),
+            Manifest.permission.ACCESS_COARSE_LOCATION
+        )
+        if (fine == PackageManager.PERMISSION_GRANTED || coarse == PackageManager.PERMISSION_GRANTED) {
             //nếu đã được cấp quyền trước đó thì chạy hàm
             fetchDeviceLocationIfNeeded()
         } else {
-            //nếu chưa thì xin cấp quyền
-            permissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+            permissionLauncher.launch(
+                arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+                )
+            )
         }
     }
 
-    private fun fetchDeviceLocationIfNeeded(){
+    //hỏi quyền lấy vị trí và gửi thông báo thời tiết
+//    private fun requestLocationAndNotificationIfNeeded() {
+//        val perms = mutableListOf(
+//            Manifest.permission.ACCESS_FINE_LOCATION,
+//            Manifest.permission.ACCESS_COARSE_LOCATION
+//        )
+//        permissionLauncher.launch(perms.toTypedArray())
+//    }
+
+    private fun fetchDeviceLocationIfNeeded() {
         //lấy vị trí hiện tại của thiết bị để xử lý
         try {
             fusedLocationClient.lastLocation.addOnSuccessListener { location ->
-                if(location != null){
+                if (location != null) {
                     // có vị trí gần nhất -> dùng luôn
                     sharedViewModel.setSelectedKeyByLocation(location.latitude, location.longitude)
                     Log.d("loadKeyByLatLon", "keyGPS: $location")
                 } else {
                     // lastLocation null
-                    fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, Looper.getMainLooper())
+                    fusedLocationClient.requestLocationUpdates(
+                        locationRequest,
+                        locationCallback,
+                        Looper.getMainLooper()
+                    )
                 }
             }.addOnFailureListener { ex ->
                 Log.w("HomeFragment", "Lấy lastLocation thất bại: ${ex.message}")
-                fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, Looper.getMainLooper())
+                fusedLocationClient.requestLocationUpdates(
+                    locationRequest,
+                    locationCallback,
+                    Looper.getMainLooper()
+                )
             }
-        }  catch (secEx: SecurityException) {
+        } catch (secEx: SecurityException) {
             Log.e("HomeFragment", "Thiếu quyền khi yêu cầu vị trí", secEx)
         }
     }
@@ -211,9 +342,13 @@ class HomeFragment : Fragment() {
             ?.observe(viewLifecycleOwner) { locationKey ->
                 locationKey?.let {
                     Log.d("lastKey", "locationKey: $locationKey")
-                    sharedViewModel.setSelectedByKey(locationKey, fetchIfNeed = true)
-                    //xóa key trong savedStateHandle để đảm bảo không re-deliver
-                    navController.currentBackStackEntry?.savedStateHandle?.remove<String>("selectedLocationKey")
+                    viewLifecycleOwner.lifecycleScope.launch {
+                        //delay chuyển màn mượt mà hơn
+                        kotlinx.coroutines.delay(100)
+                        sharedViewModel.setSelectedByKey(locationKey, fetchIfNeed = true)
+                        //xóa key trong savedStateHandle để đảm bảo không re-deliver
+                        navController.currentBackStackEntry?.savedStateHandle?.remove<String>("selectedLocationKey")
+                    }
                 }
             }
 
@@ -231,11 +366,64 @@ class HomeFragment : Fragment() {
                 }
 
                 R.id.btn_settings -> {
+                    requestNotificationPermissionIfNeeded()
                     true
                 }
 
                 else -> false
             }
+        }
+    }
+
+    private fun requestNotificationPermissionIfNeeded() {
+        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU){
+            if(!isNotificationPermissionGranted()){
+                //nếu chưa có quyền thì yêu cầu quyền
+                notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            } else {
+                homeViewModel.setNotificationStatus(!homeViewModel.notificationStatus.value!!)
+                homeViewModel.notificationStatus.observe(viewLifecycleOwner){ status ->
+                    if(status){
+                        //WorkScheduler.schedulePeriodicWork(requireContext())
+                        WorkManager.getInstance(requireContext())
+                            .enqueue(OneTimeWorkRequestBuilder<WeatherSyncWorker>().build())
+                        Snackbar.make(
+                            binding.root,
+                            "Thông báo đã được bật",
+                            Snackbar.LENGTH_LONG
+                        ).show()
+                    } else {
+                        WorkScheduler.cancel(requireContext())
+                        Snackbar.make(
+                            binding.root,
+                            "Đã tắt thông báo",
+                            Snackbar.LENGTH_LONG
+                        ).show()
+                    }
+                }
+            }
+        } else{
+            if (!isNotificationPermissionGranted()){
+                if (!isNotificationPermissionGranted()) {
+                    Snackbar.make(
+                        binding.root,
+                        "Thông báo đang bị tắt. Bạn hãy vào cài đặt để mở thông báo",
+                        Snackbar.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
+    }
+
+    private fun isNotificationPermissionGranted(): Boolean {
+        return if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU){
+            ContextCompat.checkSelfPermission(
+                requireContext(),
+                Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
+        } else {
+            // trên Android <13 permission runtime không tồn tại; kiểm tra xem notifications có bị tắt toàn cục ko
+            NotificationManagerCompat.from(requireContext()).areNotificationsEnabled()
         }
     }
 

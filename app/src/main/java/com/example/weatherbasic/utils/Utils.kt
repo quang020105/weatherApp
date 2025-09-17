@@ -4,6 +4,7 @@ package com.example.weatherbasic.utils
 
 import android.os.Build
 import androidx.annotation.RequiresApi
+import com.example.weatherbasic.R
 import java.time.DayOfWeek
 import java.time.OffsetDateTime
 import java.time.ZonedDateTime
@@ -35,5 +36,20 @@ object Utils {
         val month = zonedDateTime.monthValue
         val year = zonedDateTime.year
         return "$dayOfWeek, ngày $dayOffMonth tháng $month, $year"
+    }
+
+    @JvmStatic
+    fun mapCategoryWeatherToIcon(category: String?): Int {
+        return if(category == null) {
+            R.drawable.ic_warning
+        } else {
+            when(category){
+                "rain" -> R.drawable.ic_rain
+                "sunny" -> R.drawable.ic_sunny
+                "flood" -> R.drawable.ic_flood
+                "hail" -> R.drawable.ic_hail
+                else -> R.drawable.ic_warning
+            }
+        }
     }
 }

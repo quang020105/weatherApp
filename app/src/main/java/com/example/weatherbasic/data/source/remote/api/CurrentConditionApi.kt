@@ -11,6 +11,7 @@ interface CurrentConditionApi {
     @GET("currentconditions/v1/{locationKey}")
     suspend fun getCurrentCondition(
         @Path("locationKey") locationKey: String,
-        @Query("language") language: String = "vi"
+        @Query("language") language: String = "vi",
+        @Query("details") details: Boolean = true,
     ): Response<List<CurrentConditionDto>>
 }

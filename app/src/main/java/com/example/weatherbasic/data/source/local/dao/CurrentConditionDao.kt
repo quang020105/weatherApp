@@ -6,6 +6,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import com.example.weatherbasic.data.source.local.entity.CurrentConditionEntity
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface CurrentConditionDao {
@@ -14,4 +15,7 @@ interface CurrentConditionDao {
 
     @Query("DELETE FROM current_condition WHERE locationKey = :locationKey")
     suspend fun deleteCurrentConditionByKey(locationKey: String)
+
+    @Query("SELECT * FROM current_condition WHERE locationKey = :locationKey")
+    fun getCurrentConditionByKey(locationKey: String): Flow<CurrentConditionEntity?>
 }

@@ -57,12 +57,12 @@ object WeatherBgUtils {
     fun pickBackGroundForWeather(weatherText: String, isDayTime: Boolean = true): Int {
         val text = weatherText.lowercase(Locale.getDefault())
         return when {
-            text.contains("quang") -> if(isDayTime) R.drawable.bg_clear_day else R.drawable.bg_clear_night
+            text.contains("quang") || text.contains("quang mây") -> if(isDayTime) R.drawable.bg_clear_day else R.drawable.bg_clear_night
             text.contains("mưa") -> if(isDayTime) R.drawable.bg_rain_day else R.drawable.bg_rain_night
             text.contains("tuyết") -> R.drawable.bg_snow_day
             text.contains("giông") -> R.drawable.bg_thunder_day
             text.contains("mây") -> if(isDayTime) R.drawable.bg_clouds_day else R.drawable.bg_clouds_night
-            text.contains("nắng") -> R.drawable.bg_snow_day
+            text.contains("nắng") -> R.drawable.bg_sunny_day
             else -> R.drawable.bg_cloud
         }
     }

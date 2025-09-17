@@ -16,8 +16,8 @@ import com.example.weatherbasic.data.source.local.entity.CityEntity
 import com.example.weatherbasic.data.source.local.entity.DailyEntity
 import com.example.weatherbasic.data.source.local.entity.HourlyEntity
 import com.example.weatherbasic.data.source.remote.Resource
-import com.example.weatherbasic.ui.chart.HourlyForecastChart
-import com.example.weatherbasic.ui.chart.PercentChart
+import com.example.weatherbasic.ui.widgets.chart.HourlyForecastChart
+import com.example.weatherbasic.ui.widgets.chart.PercentChart
 import com.example.weatherbasic.ui.home.DailyAdapter
 import com.example.weatherbasic.ui.home.HourlyAdapter
 import com.example.weatherbasic.ui.manage.LocationManageAdapter
@@ -25,6 +25,8 @@ import com.example.weatherbasic.ui.manage.LocationManageFragment
 import com.example.weatherbasic.ui.manage.LocationManageViewModel
 import com.example.weatherbasic.ui.search.ItemSearchCityAdapter
 import com.example.weatherbasic.ui.search.SearchCitiesViewModel
+import com.example.weatherbasic.ui.widgets.tempstrip.TempStripView
+import com.example.weatherbasic.ui.widgets.windcompass.WindCompassView
 import com.example.weatherbasic.utils.Utils
 import com.github.mikephil.charting.charts.LineChart
 
@@ -145,4 +147,36 @@ fun TextView.bindTitleLocationManager(
 fun setFirstDailyFullDate(tv: TextView, list: List<DailyEntity>?) {
     val dateString = list?.firstOrNull()?.fullDate ?: "2025-09-03T07:00:00-07:00"
     tv.text = Utils.formatVietnameseDate(dateString)
+}
+
+//vẽ la bàn hướng gió
+@BindingAdapter("speed","direction")
+fun bindWindDirection(
+    windCompassView: WindCompassView,
+    speed: Double,
+    direction: Int
+) {
+    windCompassView.setSpeed(speed)
+    windCompassView.setDirection(direction.toFloat())
+}
+
+//vẽ dải nhiệt độ
+@BindingAdapter("minTemp, maxTemp")
+fun bindTempStrip(
+    tempStripView: TempStripView,
+    minTemp: Float,
+    maxTemp: Float
+) {
+    tempStripView.minTemp = minTemp
+    tempStripView.maxTemp = maxTemp
+    tempStripView.setTemperature((minTemp+maxTemp)/2)
+}
+
+//set icon cho cảnh báo thời tiết
+@BindingAdapter("categoryWeather")
+fun bindIconImportantWeather(
+    img: ImageView,
+    category: String?
+){
+    img.setImageResource(Utils.mapCategoryWeatherToIcon(category))
 }

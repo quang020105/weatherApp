@@ -9,6 +9,7 @@ import com.example.weatherbasic.data.source.local.dao.WeatherDao
 import com.example.weatherbasic.data.source.local.entity.CurrentConditionEntity
 import com.example.weatherbasic.data.source.local.entity.DailyEntity
 import com.example.weatherbasic.data.source.local.entity.HourlyEntity
+import com.example.weatherbasic.data.source.local.entity.ImportantWeatherEntity
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
@@ -33,6 +34,10 @@ class DefaultLocalDataSource @Inject constructor(
         currentConDao.insertCurrentCondition(currentConditionEntity)
     }
 
+    override fun getCurrentConditionByKey(locationKey: String): Flow<CurrentConditionEntity?> {
+        return currentConDao.getCurrentConditionByKey(locationKey)
+    }
+
     override suspend fun replaceHourlies(locationKey: String, hourlyEntities: List<HourlyEntity>) {
         weatherDao.deleteHourlyByKey(locationKey)
         weatherDao.insertHourlies(hourlyEntities)
@@ -49,6 +54,14 @@ class DefaultLocalDataSource @Inject constructor(
 
     override fun getDailyByKey(locationKey: String): Flow<List<DailyEntity>> {
         return weatherDao.getDailyByKey(locationKey)
+    }
+
+    override suspend fun insertImportantWeather(iptWeather: ImportantWeatherEntity) {
+        weatherDao.insertImportantWeather(iptWeather)
+    }
+
+    override fun getImportantWeatherByKey(locationKey: String): Flow<ImportantWeatherEntity?> {
+        return weatherDao.getImportantWeatherByKey(locationKey)
     }
 
     override suspend fun updateCityUpdateAt(locationKey: String, updateAt: Long) {

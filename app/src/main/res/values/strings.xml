@@ -21,4 +21,13 @@
     <string name="action_delete_cities_forecast">Xóa các thành phố</string>
     <string name="title_location_manager">Quản lý thành phố</string>
     <string name="title_location_manager_selected">Đã chọn %d thành phố</string>
+    <string name="desc_bg_overview">Ảnh nền màn hình thời tiết tổng quan</string>
+    <string name="title_visibility">Tầm nhìn</string>
+    <string name="title_real_feel">Cảm giác như</string>
+    <string name="title_wind">Gió</string>
+    <string name="title_humidity">Độ ẩm</string>
+    <string name="title_uv">Chỉ số UV</string>
+    <string name="title_wind_direction">La bàn chỉ hướng gió</string>
+    <string name="title_weather_warning">Cảnh báo thời tiết</string>
+    <string name="desc_img_severity_warning">Ảnh mô tả mức độ cảnh báo</string>
 </resources>

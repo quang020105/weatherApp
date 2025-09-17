@@ -10,8 +10,10 @@ import androidx.lifecycle.switchMap
 import androidx.lifecycle.viewModelScope
 import com.example.weatherbasic.data.DataStoreManager
 import com.example.weatherbasic.data.model.CityWeather
+import com.example.weatherbasic.data.source.local.entity.CurrentConditionEntity
 import com.example.weatherbasic.data.source.local.entity.DailyEntity
 import com.example.weatherbasic.data.source.local.entity.HourlyEntity
+import com.example.weatherbasic.data.source.local.entity.ImportantWeatherEntity
 import com.example.weatherbasic.data.source.remote.Resource
 import com.example.weatherbasic.data.source.remote.mapper.toCityWeather
 import com.example.weatherbasic.data.source.repository.LocalRepository
@@ -66,6 +68,22 @@ class WeatherSharedViewModel @Inject constructor(
         }
     }
 
+    val currentConditionFlow: LiveData<CurrentConditionEntity?> = _selectedKey.switchMap { key ->
+        if (key.isNullOrEmpty()) {
+            MutableLiveData(CurrentConditionEntity())
+        } else {
+            localRepo.getCurrentConditionByKey(key).asLiveData()
+        }
+    }
+
+    val importantWeatherFlow: LiveData<ImportantWeatherEntity?> = _selectedKey.switchMap { key ->
+        if(key.isNullOrEmpty()){
+            MutableLiveData(ImportantWeatherEntity())
+        } else {
+            localRepo.getImportantWeatherByKey(key).asLiveData()
+        }
+    }
+
 //    init {
 //        viewModelScope.launch {
 //            val lastSelectedKey = dataStoreManager.getLastSelectedKeyFlow().firstOrNull()
@@ -114,6 +132,7 @@ class WeatherSharedViewModel @Inject constructor(
                 remoteRepo.getLocationKeyByLatLon(lat, lon).collect { res ->
                     when (res) {
                         is Resource.Loading -> {
+
                             Log.d("loadKeyByLatLon", "loading")
                         }
 

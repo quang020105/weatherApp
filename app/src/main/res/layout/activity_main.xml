@@ -38,5 +38,4 @@
     android:fitsSystemWindows="false"
     tools:layout="@layout/fragment_home" />
 
-
 </androidx.constraintlayout.widget.ConstraintLayout>

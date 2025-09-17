@@ -1,4 +1,4 @@
-package com.example.weatherbasic.ui.chart.converter
+package com.example.weatherbasic.ui.widgets.chart.converter
 
 import android.graphics.Bitmap
 import android.graphics.Canvas

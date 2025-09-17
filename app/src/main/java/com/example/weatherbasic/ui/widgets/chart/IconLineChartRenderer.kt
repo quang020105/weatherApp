@@ -1,4 +1,4 @@
-package com.example.weatherbasic.ui.chart
+package com.example.weatherbasic.ui.widgets.chart
 
 import android.graphics.Canvas
 import android.graphics.drawable.Drawable

@@ -57,30 +57,21 @@
             app:layout_constraintStart_toStartOf="@+id/guideline4"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Progress bar temp (custom lightweight) -->
-        <FrameLayout
+
+        <com.example.weatherbasic.ui.widgets.tempstrip.TempStripView
             android:id="@+id/fl_temp_bar"
             android:layout_width="0dp"
             android:layout_height="8dp"
             android:layout_marginStart="@dimen/margin_8"
             android:layout_marginEnd="@dimen/margin_8"
-            android:background="@drawable/bg_temp_bar"
             android:clipChildren="true"
             android:clipToPadding="true"
+            app:minTemp="@{dailyData.minTemp}"
+            app:maxTemp="@{dailyData.maxTemp}"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/txt_temp_max"
             app:layout_constraintStart_toEndOf="@+id/txt_temp_min"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <!-- width will be set programmatically according to percentage -->
-            <View
-                android:id="@+id/view_temp_fill"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_gravity="left"
-                android:background="@drawable/bg_temp_fill"
-                tools:ignore="RtlHardcoded" />
-        </FrameLayout>
+            app:layout_constraintTop_toTopOf="parent"/>
 
         <!-- Max temp -->
         <TextView

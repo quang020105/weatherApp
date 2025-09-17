@@ -6,6 +6,7 @@ import android.util.Log
 import com.example.weatherbasic.data.source.local.entity.CityEntity
 import com.example.weatherbasic.data.source.local.entity.HourlyEntity
 import com.example.weatherbasic.data.source.DataSource
+import com.example.weatherbasic.data.source.local.entity.CurrentConditionEntity
 import com.example.weatherbasic.data.source.remote.Resource
 import com.example.weatherbasic.data.source.remote.api.CurrentConditionApi
 import com.example.weatherbasic.data.source.remote.api.LocationApi
@@ -15,6 +16,7 @@ import com.example.weatherbasic.data.source.remote.mapper.toCityItem
 import com.example.weatherbasic.data.source.remote.mapper.toCurrentCondition
 import com.example.weatherbasic.data.source.remote.mapper.toDailyItem
 import com.example.weatherbasic.data.source.remote.mapper.toHourlyItem
+import com.example.weatherbasic.data.source.remote.mapper.toImportantWeather
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -102,8 +104,20 @@ class WeatherRepositoryImpl @Inject constructor(
         TODO("Not yet implemented")
     }
 
-    override fun getCurrentCondition(locationKey: String): Flow<Resource<List<HourlyEntity>>> {
-        TODO("Not yet implemented")
+    override fun getCurrentCondition(locationKey: String): Flow<Resource<CurrentConditionEntity>> = flow {
+        emit(Resource.Loading)
+        try{
+            val currentConRes = currentConApi.getCurrentCondition(locationKey = locationKey)
+            if(currentConRes.isSuccessful){
+                val data = currentConRes.body().orEmpty()
+                val currentCondition = data.first().toCurrentCondition(locationKey)
+                emit(Resource.Success(currentCondition))
+            } else {
+                emit(Resource.Error(currentConRes.message()))
+            }
+        } catch (e: Exception){
+            emit(Resource.Error(e.message ?: "Unknown error"))
+        }
     }
 
     @SuppressLint("SuspiciousIndentation")
@@ -155,6 +169,9 @@ class WeatherRepositoryImpl @Inject constructor(
                         data?.let{
                             val dailyEntity = data.dailyForecasts.map{daily -> daily.toDailyItem(context, locationKey)}
                             localDS.replaceDailies(locationKey, dailyEntity)
+                            //thời tiết quan trọng
+                            val iptWeather = data.headline.toImportantWeather(locationKey)
+                            localDS.insertImportantWeather(iptWeather)
                         }
                     }
                 } catch (_:Exception){}

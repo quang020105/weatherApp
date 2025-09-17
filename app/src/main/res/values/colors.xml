@@ -2,6 +2,7 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="white_card_universal">#2DFFFFFF</color>
     <color name="card_blue">#5D86BD</color>
     <color name="gray_900">#1F2937</color>
     <color name="chip_bg">#D7D7D7</color>
@@ -13,4 +14,5 @@
     <color name="colorAccent">#46C7FF</color>
     <color name="white_text_chart">#A0FFFFFF</color>
     <color name="tint_add">#888888</color>
+    <color name="splash_bg">#0D47A1</color>
 </resources>

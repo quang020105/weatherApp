@@ -9,6 +9,7 @@ import androidx.room.Update
 import com.example.weatherbasic.data.model.CityWithWeather
 import com.example.weatherbasic.data.source.local.entity.DailyEntity
 import com.example.weatherbasic.data.source.local.entity.HourlyEntity
+import com.example.weatherbasic.data.source.local.entity.ImportantWeatherEntity
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -26,6 +27,11 @@ interface WeatherDao {
     suspend fun insertDailies(dailyEntity: List<DailyEntity>)
     @Query("SELECT * FROM daily_forecast WHERE locationKey = :locationKey")
     fun getDailyByKey(locationKey: String): Flow<List<DailyEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertImportantWeather(iptWeather: ImportantWeatherEntity)
+    @Query("SELECT * FROM important_weather WHERE locationKey = :locationKey")
+    fun getImportantWeatherByKey(locationKey: String): Flow<ImportantWeatherEntity?>
 
     @Transaction
     @Query("SELECT * FROM city ORDER BY isFavorite DESC")

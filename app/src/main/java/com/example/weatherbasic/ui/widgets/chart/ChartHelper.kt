@@ -1,4 +1,4 @@
-package com.example.weatherbasic.ui.chart
+package com.example.weatherbasic.ui.widgets.chart
 
 import android.content.res.Resources
 import android.graphics.Bitmap
@@ -9,7 +9,7 @@ import androidx.annotation.DrawableRes
 import androidx.core.content.ContextCompat
 import com.example.weatherbasic.R
 import com.example.weatherbasic.data.source.local.entity.HourlyEntity
-import com.example.weatherbasic.ui.chart.converter.mapResIdsToDrawables
+import com.example.weatherbasic.ui.widgets.chart.converter.mapResIdsToDrawables
 import com.github.mikephil.charting.charts.LineChart
 import com.github.mikephil.charting.components.XAxis
 import com.github.mikephil.charting.data.Entry

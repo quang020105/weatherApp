@@ -15,4 +15,6 @@
     <dimen name="font_size_36sp">36sp</dimen>
     <dimen name="margin_12">12dp</dimen>
     <dimen name="img_size_not_find">64dp</dimen>
+    <dimen name="padding_8">8dp</dimen>
+    <dimen name="padding_16">16dp</dimen>
 </resources>

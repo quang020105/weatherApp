@@ -83,6 +83,7 @@ dependencies {
 
     //work
     implementation(libs.androidx.work.runtime)
+    implementation (libs.androidx.work.runtime.ktx)
 
     // retrofit
     implementation(libs.retrofit)
@@ -116,6 +117,7 @@ dependencies {
 
     //hilt
     implementation(libs.hilt.android)
+    implementation(libs.androidx.hilt.work)
     ksp(libs.hilt.android.compiler)
 
     //test Unit
@@ -164,4 +166,10 @@ dependencies {
 
     //lottie
     implementation (libs.lottie)
+
+    //palette (dùng để lấy màu chủ đạo của ảnh background)
+    implementation (libs.androidx.palette)
+
+    //splashscreen
+    implementation (libs.androidx.core.splashscreen)
 }

@@ -121,12 +121,12 @@ class LocationManageFragment : Fragment() {
         // đặt result vào savedStateHandle của previousBackStackEntry (Home)
         navController.previousBackStackEntry?.savedStateHandle?.set("selectedLocationKey", locationKey)
         //lưu vào dataStore
-        lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch (Dispatchers.IO){
             dataStoreManager.saveLastSelectedKey(locationKey)
         }
-        lifecycleScope.launch {
-            //cập nhật lại lần update dữ liệu mới nhất cho thành phố
-        }
+//        lifecycleScope.launch {
+//            //cập nhật lại lần update dữ liệu mới nhất cho thành phố
+//        }
         navController.popBackStack()
     }
 }
