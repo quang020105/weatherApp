@@ -3,12 +3,17 @@ package com.example.weatherbasic.binding
 import android.os.Build
 import android.util.Log
 import android.view.View
+import android.widget.FrameLayout
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.TextView
 import androidx.annotation.RequiresApi
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.databinding.BindingAdapter
 import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.weatherbasic.R
 import com.example.weatherbasic.data.model.CityWeather
@@ -19,6 +24,7 @@ import com.example.weatherbasic.data.source.remote.Resource
 import com.example.weatherbasic.ui.widgets.chart.HourlyForecastChart
 import com.example.weatherbasic.ui.widgets.chart.PercentChart
 import com.example.weatherbasic.ui.home.DailyAdapter
+import com.example.weatherbasic.ui.home.HomeUiState
 import com.example.weatherbasic.ui.home.HourlyAdapter
 import com.example.weatherbasic.ui.manage.LocationManageAdapter
 import com.example.weatherbasic.ui.manage.LocationManageFragment
@@ -28,6 +34,7 @@ import com.example.weatherbasic.ui.search.SearchCitiesViewModel
 import com.example.weatherbasic.ui.widgets.tempstrip.TempStripView
 import com.example.weatherbasic.ui.widgets.windcompass.WindCompassView
 import com.example.weatherbasic.utils.Utils
+import com.facebook.shimmer.ShimmerFrameLayout
 import com.github.mikephil.charting.charts.LineChart
 
 @BindingAdapter("hourlyTemp")
@@ -179,4 +186,56 @@ fun bindIconImportantWeather(
     category: String?
 ){
     img.setImageResource(Utils.mapCategoryWeatherToIcon(category))
+}
+
+//set UI load GPS
+@BindingAdapter("uiState")
+fun bindUIProcessGps(
+    view: LinearLayout,
+    uiState: HomeUiState
+){
+    view.visibility = if(uiState == HomeUiState.LoadingLocation) View.VISIBLE else View.GONE
+}
+
+//set UI loading thời tiết khi có cache
+@BindingAdapter("uiState")
+fun bindUILoadingWeatherHasCache(
+    view: ShimmerFrameLayout,
+    uiState: HomeUiState
+){
+    view.visibility = if(uiState == HomeUiState.LoadingWeather(true)) View.VISIBLE else View.GONE
+}
+
+
+//set UI loading thời tiết khi k có cache
+@BindingAdapter("uiState")
+fun bindUILoadingWeatherNoCache(
+    view: FrameLayout,
+    uiState: HomeUiState
+){
+    view.visibility = if(uiState == HomeUiState.LoadingWeather(false)) View.VISIBLE else View.GONE
+}
+
+//ẩn các view không cần thiết khi loading gps
+@BindingAdapter("uiState")
+fun bindHideContainerWhileLoadingGps(
+    cdtView: CoordinatorLayout,
+    uiState: HomeUiState
+){
+    val header = cdtView.findViewById<ConstraintLayout>(R.id.weather_header)
+    val content = cdtView.findViewById<FrameLayout>(R.id.contentFrame)
+    val txtLocation = header.findViewById<TextView>(R.id.txt_location)
+    val txtTempFluctuation = header.findViewById<TextView>(R.id.txt_temp_fluctuation)
+    val txtTemperature = header.findViewById<TextView>(R.id.txt_temperature)
+    if(uiState == HomeUiState.LoadingLocation){
+        txtLocation.visibility = View.GONE
+        txtTempFluctuation.visibility = View.GONE
+        txtTemperature.visibility = View.GONE
+        content.visibility = View.GONE
+    } else {
+        txtLocation.visibility = View.VISIBLE
+        txtTempFluctuation.visibility = View.VISIBLE
+        txtTemperature.visibility = View.VISIBLE
+        content.visibility = View.VISIBLE
+    }
 }

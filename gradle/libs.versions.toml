@@ -50,6 +50,7 @@ retrofit = "2.11.0"
 robolectricVersion = "4.10.3"
 roomRuntime = "2.7.1"
 runner = "1.6.2"
+shimmer = "0.5.0"
 swiperefreshlayout = "1.1.0"
 truth = "1.1.5"
 workRuntime = "2.10.1"
@@ -125,6 +126,7 @@ moshi-kotlin = { module = "com.squareup.moshi:moshi-kotlin", version.ref = "mosh
 moshi-kotlin-codegen = { module = "com.squareup.moshi:moshi-kotlin-codegen", version.ref = "moshiKotlinCodegen" }
 retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
 robolectric-robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectricVersion" }
+shimmer = { module = "com.facebook.shimmer:shimmer", version.ref = "shimmer" }
 support-annotations = { group = "com.android.support", name = "support-annotations", version.ref = "supportAnnotations" }
 androidx-gridlayout = { group = "androidx.gridlayout", name = "gridlayout", version.ref = "gridlayout" }
 play-services-location = { module = "com.google.android.gms:play-services-location", version.ref = "playServicesLocation" }

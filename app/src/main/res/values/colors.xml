@@ -15,4 +15,13 @@
     <color name="white_text_chart">#A0FFFFFF</color>
     <color name="tint_add">#888888</color>
     <color name="splash_bg">#0D47A1</color>
+
+    <!-- skeleton -->
+    <color name="skeleton_gray">#E6E6E6</color>
+    <color name="skeleton_gray_light">#F2F2F2</color>
+
+    <color name="small_progress_bg">#66000000</color> <!-- 40% black -->
+
+    <!-- overlay color (đã dùng trong XML mẫu) -->
+    <color name="black_trans_60">#99000000</color> <!-- ~60% black -->
 </resources>

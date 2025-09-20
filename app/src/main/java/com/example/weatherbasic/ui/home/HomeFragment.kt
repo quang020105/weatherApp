@@ -345,7 +345,7 @@ class HomeFragment : Fragment() {
                     viewLifecycleOwner.lifecycleScope.launch {
                         //delay chuyển màn mượt mà hơn
                         kotlinx.coroutines.delay(100)
-                        sharedViewModel.setSelectedByKey(locationKey, fetchIfNeed = true)
+                        sharedViewModel.setSelectedByKey(key = locationKey, fetchIfNeed = true, hasCache = true)
                         //xóa key trong savedStateHandle để đảm bảo không re-deliver
                         navController.currentBackStackEntry?.savedStateHandle?.remove<String>("selectedLocationKey")
                     }

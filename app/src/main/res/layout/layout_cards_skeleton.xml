@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cards_skeleton_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- placeholder for card_forecast_12h -->
+    <View
+        android:id="@+id/skeleton_card_forecast_12h"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_skeleton_rounded"
+        android:minHeight="120dp" />
+
+    <!-- placeholder for card_forecast_5d -->
+    <View
+        android:id="@+id/skeleton_card_forecast_5d"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_skeleton_rounded"
+        android:minHeight="160dp" />
+
+    <!-- row: UV + Humidity (two equal boxes) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:weightSum="2"
+        android:layout_marginBottom="12dp">
+
+        <View
+            android:id="@+id/skeleton_card_uv"
+            android:layout_width="0dp"
+            android:layout_height="110dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_skeleton_rounded" />
+
+        <View
+            android:id="@+id/skeleton_card_humidity"
+            android:layout_width="0dp"
+            android:layout_height="110dp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_skeleton_rounded" />
+    </LinearLayout>
+
+    <!-- placeholder for card_wind -->
+    <View
+        android:id="@+id/skeleton_card_wind"
+        android:layout_width="match_parent"
+        android:layout_height="132dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_skeleton_rounded" />
+
+    <!-- row: RealFeel + Visibility -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:weightSum="2"
+        android:layout_marginBottom="12dp">
+
+        <View
+            android:id="@+id/skeleton_card_real_feel"
+            android:layout_width="0dp"
+            android:layout_height="100dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_skeleton_rounded" />
+
+        <View
+            android:id="@+id/skeleton_card_visibility"
+            android:layout_width="0dp"
+            android:layout_height="100dp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_skeleton_rounded" />
+    </LinearLayout>
+
+</LinearLayout>

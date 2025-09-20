@@ -172,4 +172,7 @@ dependencies {
 
     //splashscreen
     implementation (libs.androidx.core.splashscreen)
+
+    //view render hiệu ứng ánh sáng khi không có dữ liệu
+    implementation (libs.shimmer)
 }

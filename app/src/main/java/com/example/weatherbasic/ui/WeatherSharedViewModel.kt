@@ -18,6 +18,7 @@ import com.example.weatherbasic.data.source.remote.Resource
 import com.example.weatherbasic.data.source.remote.mapper.toCityWeather
 import com.example.weatherbasic.data.source.repository.LocalRepository
 import com.example.weatherbasic.data.source.repository.WeatherRepository
+import com.example.weatherbasic.ui.home.HomeUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collect
@@ -25,6 +26,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 
 @HiltViewModel
@@ -33,9 +35,13 @@ class WeatherSharedViewModel @Inject constructor(
     private val localRepo: LocalRepository,
     private val dataStoreManager: DataStoreManager
 ) : ViewModel() {
-    //val hourlyWeatherFlow = remoteRepo.hourlyWeatherFlow("349727").asLiveData()
+    //giữ trạng thái ui trong home
+    private var _homeUiState: MutableLiveData<HomeUiState> = MutableLiveData(HomeUiState.Idle)
+    val homeUiState: LiveData<HomeUiState> = _homeUiState
+
     private var _selectedKey: MutableLiveData<String?> = MutableLiveData()
     val selectedKey: LiveData<String?> = _selectedKey
+
 
 //    init {
 //        viewModelScope.launch(Dispatchers.IO) {
@@ -96,7 +102,7 @@ class WeatherSharedViewModel @Inject constructor(
 //        }
 //    }
 
-    fun setSelectedByKey(key: String, fetchIfNeed: Boolean = false) {
+    fun setSelectedByKey(key: String, fetchIfNeed: Boolean = false, hasCache: Boolean) {
         Log.d("lastKey", "key: $key")
         //nếu gọi từ main thread thì setValue, ngược lại postValue
         if (Looper.myLooper() == Looper.getMainLooper()) {
@@ -107,8 +113,18 @@ class WeatherSharedViewModel @Inject constructor(
         Log.d("lastKey", "observer: ${_selectedKey.value}")
         viewModelScope.launch(Dispatchers.IO) {
             if (fetchIfNeed) {
-                //force = false không bắt buộc cập nhật nếu dữ liệu còn mới
-                remoteRepo.fetchAndSaveWeatherForCity(locationKey = key, force = false)
+                //chuyển sang trạng thái load thời tiết
+                _homeUiState.postValue(HomeUiState.LoadingWeather(hasCache))
+                //nếu fetch quá 5s thì thông báo lỗi
+                val res = withTimeoutOrNull(5_000) {
+                    remoteRepo.fetchAndSaveWeatherForCity(locationKey = key, force = false)
+                    true
+                } ?: false
+                if(res){
+                    _homeUiState.postValue(HomeUiState.Loaded)
+                } else {
+                    _homeUiState.postValue(HomeUiState.Error("Cập nhật thời tiết thất bại"))
+                }
             }
         }
     }
@@ -118,7 +134,7 @@ class WeatherSharedViewModel @Inject constructor(
             val lastSelectedKey = dataStoreManager.getLastSelectedKeyFlow().firstOrNull()
             Log.d("lastKey", "keyStore:  ${lastSelectedKey.toString()}")
             if (!lastSelectedKey.isNullOrEmpty()) {
-                setSelectedByKey(lastSelectedKey)
+                setSelectedByKey(key = lastSelectedKey, hasCache = true)
             } else {
                 _selectedKey.value = null
             }
@@ -128,18 +144,19 @@ class WeatherSharedViewModel @Inject constructor(
     //set key vị trí theo gps
     fun setSelectedKeyByLocation(lat: Double, lon: Double, fetchIfNeed: Boolean = true) {
         viewModelScope.launch(Dispatchers.IO) {
-            try {
+            _homeUiState.postValue(HomeUiState.LoadingLocation)
+            //cố gắng lấy key trong 5s nếu timeout thì báo lỗi
+            val success = withTimeoutOrNull(5_000){
                 remoteRepo.getLocationKeyByLatLon(lat, lon).collect { res ->
                     when (res) {
                         is Resource.Loading -> {
-
                             Log.d("loadKeyByLatLon", "loading")
                         }
 
                         is Resource.Success -> {
                             val locationKey = res.data
                             if (!locationKey.isNullOrBlank()) {
-                                setSelectedByKey(key = locationKey, fetchIfNeed = fetchIfNeed)
+                                setSelectedByKey(key = locationKey, fetchIfNeed = fetchIfNeed, hasCache = false)
                             }
                             Log.d("loadKeyByLatLon", "success: $locationKey")
                             return@collect
@@ -151,8 +168,10 @@ class WeatherSharedViewModel @Inject constructor(
                         }
                     }
                 }
-            } catch (e: Exception) {
-                Log.e("loadKeyByLatLon", "Exception when fetching location key", e)
+                true
+            } ?: false
+            if(!success){
+                _homeUiState.postValue(HomeUiState.Error("Không thể lấy vị trí. Vui lòng thử lại"))
             }
         }
     }

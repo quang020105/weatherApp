@@ -30,4 +30,5 @@
     <string name="title_wind_direction">La bàn chỉ hướng gió</string>
     <string name="title_weather_warning">Cảnh báo thời tiết</string>
     <string name="desc_img_severity_warning">Ảnh mô tả mức độ cảnh báo</string>
+    <string name="desc_loading">Đang xác định vị trí</string>
 </resources>
