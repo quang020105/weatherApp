@@ -7,6 +7,7 @@ import com.example.weatherbasic.data.source.DataSource
 import com.example.weatherbasic.data.source.remote.ApiKeyInterceptor
 import com.example.weatherbasic.data.source.remote.api.CurrentConditionApi
 import com.example.weatherbasic.data.source.remote.api.LocationApi
+import com.example.weatherbasic.data.source.remote.api.WeatherAiApi
 import com.example.weatherbasic.data.source.remote.api.WeatherDailyApi
 import com.example.weatherbasic.data.source.remote.api.WeatherHourApi
 import com.example.weatherbasic.data.source.repository.WeatherRepository
@@ -22,6 +23,7 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
+import javax.inject.Named
 import javax.inject.Singleton
 
 
@@ -65,7 +67,9 @@ object NetworkModule {
             .add(KotlinJsonAdapterFactory())
             .build()
 
-    @Provides @Singleton
+
+    //@Named() phân biệt dùng retrofit nào
+    @Provides @Singleton @Named("weather")
     fun provideRetrofit(ok: OkHttpClient, moshi: Moshi): Retrofit =
         Retrofit.Builder()
             .baseUrl(BuildConfig.WEATHER_12h_URL)
@@ -75,18 +79,31 @@ object NetworkModule {
 
 
     @Provides @Singleton
-    fun provideWeatherHourApi(retrofit: Retrofit): WeatherHourApi =
+    fun provideWeatherHourApi(@Named("weather") retrofit: Retrofit): WeatherHourApi =
         retrofit.create(WeatherHourApi::class.java)
 
     @Provides @Singleton
-    fun provideLocationApi(retrofit: Retrofit): LocationApi =
+    fun provideLocationApi(@Named("weather") retrofit: Retrofit): LocationApi =
         retrofit.create(LocationApi::class.java)
 
     @Provides @Singleton
-    fun provideWeatherDailyApi(retrofit: Retrofit): WeatherDailyApi =
+    fun provideWeatherDailyApi(@Named("weather") retrofit: Retrofit): WeatherDailyApi =
         retrofit.create(WeatherDailyApi::class.java)
 
     @Provides @Singleton
-    fun provideCurrentConditionApi(retrofit: Retrofit): CurrentConditionApi =
+    fun provideCurrentConditionApi(@Named("weather") retrofit: Retrofit): CurrentConditionApi =
         retrofit.create(CurrentConditionApi::class.java)
+
+    //tạo OkHttpClient riêng cho backend gọi AI
+    @Provides @Singleton @Named("weatherApi")
+    fun provideWeatherAiRetrofit(ok: OkHttpClient, moshi: Moshi): Retrofit =
+        Retrofit.Builder()
+            .baseUrl(BuildConfig.WEATHER_AI_BASE_URL)
+            .client(ok)
+            .addConverterFactory(MoshiConverterFactory.create(moshi))
+            .build()
+
+    @Provides @Singleton
+    fun provideWeatherAiApi(@Named("weatherApi") retrofit: Retrofit): WeatherAiApi =
+        retrofit.create(WeatherAiApi::class.java)
 }

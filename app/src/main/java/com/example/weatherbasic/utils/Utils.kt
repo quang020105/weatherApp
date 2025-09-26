@@ -52,4 +52,47 @@ object Utils {
             }
         }
     }
+
+    @JvmStatic
+    fun mapRecommendationFromIntToString(priority: Int): String {
+        return when(priority){
+            1 -> "Rất thấp"
+            2 -> "Thấp"
+            3 -> "Trung bình"
+            4 -> "Cao"
+            5 -> "Rất cao"
+            else -> "Không xác định"
+        }
+    }
+
+    fun mapIconNameToDrawable(iconName: String): Int {
+        return when(iconName){
+            "umbrella" -> R.drawable.ic_umbrella
+            "rain" -> R.drawable.ic_rain_pro
+            "shower" -> R.drawable.ic_shower
+            "drizzle" -> R.drawable.ic_drizzle
+            "flood" -> R.drawable.ic_flood
+            "thunder" -> R.drawable.ic_thunder
+            "storm" -> R.drawable.ic_storm
+            "snow" -> R.drawable.ic_snow
+            "hail" -> R.drawable.ic_hail
+            "sunny" -> R.drawable.ic_sunny
+            "cloud" -> R.drawable.ic_cloud
+            "fog" -> R.drawable.ic_fog
+            "wind" -> R.drawable.ic_wind
+            "thermometer" -> R.drawable.ic_thermometer
+            "cold" -> R.drawable.ic_cold
+            "warm" -> R.drawable.ic_warm
+            "jacket" -> R.drawable.ic_jacket
+            "coat" -> R.drawable.ic_coat
+            "boots" -> R.drawable.ic_boots
+            "hat" -> R.drawable.ic_hat
+            "sunglasses" -> R.drawable.ic_sunglasses
+            "umbrella_beach" -> R.drawable.ic_umbrella_beach
+            "sunscreen" -> R.drawable.ic_sunscreen
+            "water" -> R.drawable.ic_water
+            "heater" -> R.drawable.ic_heater
+            else -> R.drawable.ic_warning
+        }
+    }
 }

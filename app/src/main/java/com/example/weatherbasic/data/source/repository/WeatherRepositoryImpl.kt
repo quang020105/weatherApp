@@ -9,7 +9,12 @@ import com.example.weatherbasic.data.source.DataSource
 import com.example.weatherbasic.data.source.local.entity.CurrentConditionEntity
 import com.example.weatherbasic.data.source.remote.Resource
 import com.example.weatherbasic.data.source.remote.api.CurrentConditionApi
+import com.example.weatherbasic.data.source.remote.api.ExplainByLocationRequest
+import com.example.weatherbasic.data.source.remote.api.ExplainByLocationResponse
 import com.example.weatherbasic.data.source.remote.api.LocationApi
+import com.example.weatherbasic.data.source.remote.api.RecommendationsByLocationRequest
+import com.example.weatherbasic.data.source.remote.api.RecommendationsByLocationResponse
+import com.example.weatherbasic.data.source.remote.api.WeatherAiApi
 import com.example.weatherbasic.data.source.remote.api.WeatherDailyApi
 import com.example.weatherbasic.data.source.remote.api.WeatherHourApi
 import com.example.weatherbasic.data.source.remote.mapper.toCityItem
@@ -19,6 +24,8 @@ import com.example.weatherbasic.data.source.remote.mapper.toHourlyItem
 import com.example.weatherbasic.data.source.remote.mapper.toImportantWeather
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.withContext
@@ -30,6 +37,7 @@ class WeatherRepositoryImpl @Inject constructor(
     private val dailyApi: WeatherDailyApi,
     private val locationApi: LocationApi,
     private val currentConApi: CurrentConditionApi,
+    private val weatherAiApi: WeatherAiApi,
     private val localDS: DataSource.LocalDataSource
 ) : WeatherRepository {
     override fun searchCities(query: String, language: String): Flow<Resource<List<CityEntity>>> = flow {
@@ -37,8 +45,7 @@ class WeatherRepositoryImpl @Inject constructor(
         try {
             val res = locationApi.searchCities(query, language)
             if(res.isSuccessful){
-                val data = res.body() ?: emptyList()
-                val cities = data.map { it.toCityItem() }
+                val cities = searchMerge(query)
                 emit(Resource.Success(cities))
             } else {
                 emit(Resource.Error(res.message()))
@@ -47,6 +54,36 @@ class WeatherRepositoryImpl @Inject constructor(
             emit(Resource.Error(e.message ?: "Unknown error"))
         }
     }.flowOn(Dispatchers.IO)
+
+    //xử lý trả về danh sách hợp nhất khi tìm kiếm bằng 2 ngôn ngữ
+    private suspend fun searchMerge(query: String): List<CityEntity> = coroutineScope {
+        val en = async { locationApi.searchCities(query, "en-us") }
+        val vi = async { locationApi.searchCities(query, "vi-vn") }
+        val enList = en.await().body().orEmpty()
+        val viList = vi.await().body().orEmpty()
+        val merged = mutableMapOf<String, CityEntity>()
+        (viList + enList).forEach { item ->
+            val locationKey = item.key
+            val existing = merged[locationKey]
+            if(existing == null){
+                merged[locationKey] = item.toCityItem()
+            } else {
+                if(existing.name.isEmpty() && !item.localizedName.isNullOrEmpty()){
+                    merged[locationKey] = existing.copy(name = item.localizedName)
+                }
+                if(existing.country.isEmpty() && !item.country?.localizedName.isNullOrEmpty()){
+                    merged[locationKey] = existing.copy(country = item.country?.localizedName ?: "")
+                }
+                if(existing.administrativeArea.isEmpty() && !item.administrativeArea?.localizedName.isNullOrEmpty()){
+                    merged[locationKey] = existing.copy(administrativeArea = item.administrativeArea?.localizedName ?: "")
+                }
+            }
+        }
+
+        merged.values.toList()
+    }
+
+
 
     override fun getLocationKeyByLatLon(lat: Double, lon: Double): Flow<Resource<String?>> = flow {
         emit(Resource.Loading)
@@ -66,7 +103,7 @@ class WeatherRepositoryImpl @Inject constructor(
     }
 
     override fun getLocationByKey(locationKey: String): Flow<CityEntity> = flow {
-        val fakeCity = CityEntity("", "", "", false, 0)
+        val fakeCity = CityEntity("", "", "","", false, 0)
         try{
             val res = locationApi.getLocationByKey(key = locationKey)
             if(res.isSuccessful){
@@ -130,7 +167,7 @@ class WeatherRepositoryImpl @Inject constructor(
                     }
                 //lấy thông tin thành phố qua locationKey và cập nhật vào room
                 try {
-                    val fakeCity = CityEntity("", "", "", false, 0)
+                    val fakeCity = CityEntity("", "", "","",false, 0)
                     val cityRes = locationApi.getLocationByKey(locationKey)
                     if(cityRes.isSuccessful){
                         val data = cityRes.body()
@@ -180,6 +217,37 @@ class WeatherRepositoryImpl @Inject constructor(
             }
         } catch (_: Exception){}
     }
+
+    override fun getExplainByLocation(explainRequest: ExplainByLocationRequest): Flow<Resource<ExplainByLocationResponse>> = flow {
+        emit(Resource.Loading)
+        try {
+            val res = weatherAiApi.explainByLocation(explainRequest)
+            if(res.isSuccessful){
+                val data = res.body() ?: ExplainByLocationResponse()
+                emit(Resource.Success(data))
+            } else {
+                emit(Resource.Error(res.message()))
+            }
+        } catch (e: Exception){
+            emit(Resource.Error(e.message ?: "Unknown error"))
+        }
+    }
+
+    override fun getRecommendationsByLocation(request: RecommendationsByLocationRequest): Flow<Resource<RecommendationsByLocationResponse>> = flow {
+        emit(Resource.Loading)
+        try {
+            val res = weatherAiApi.recommendationsByLocation(request)
+            if(res.isSuccessful){
+                val data = res.body() ?: RecommendationsByLocationResponse()
+                emit(Resource.Success(data))
+            } else {
+                emit(Resource.Error(res.message()))
+            }
+        } catch (e: Exception){
+            emit(Resource.Error(e.message ?: "Unknown error"))
+        }
+    }
+
     companion object{
         private const val MIN_REFRESH_MS = 5 * 60 * 1000L
     }

@@ -7,6 +7,7 @@ data class LocationDto(
     @Json(name = "LocalizedName") val localizedName: String?,
     @Json(name = "EnglishName") val englishName: String?,
     @Json(name = "Country") val country: CountryDto?,
+    @Json(name = "AdministrativeArea") val administrativeArea: AdministrativeAreaDto?,
     @Json(name = "GeoPosition") val geoPosition: GeoPositionDto?,
     @Json(name = "TimeZone") val timeZone: TimeZoneDto?,
     @Json(name = "IsAlias") val isAlias: Boolean? = false,
@@ -17,6 +18,13 @@ data class CountryDto(
     @Json(name = "ID") val id: String?,
     @Json(name = "LocalizedName") val localizedName: String?,
     @Json(name = "EnglishName") val englishName: String?
+)
+
+data class AdministrativeAreaDto(
+    @Json(name = "ID") val id: String?,
+    @Json(name = "LocalizedName") val localizedName: String?,
+    @Json(name = "EnglishName") val englishName: String?,
+    @Json(name = "Level") val level: Int
 )
 
 data class GeoPositionDto(

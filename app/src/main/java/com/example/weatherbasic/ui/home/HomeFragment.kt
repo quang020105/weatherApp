@@ -29,6 +29,7 @@ import com.example.weatherbasic.R
 import com.example.weatherbasic.background.WeatherSyncWorker
 import com.example.weatherbasic.background.WorkScheduler
 import com.example.weatherbasic.data.source.local.entity.HourlyEntity
+import com.example.weatherbasic.data.source.remote.Resource
 import com.example.weatherbasic.databinding.FragmentHomeBinding
 import com.example.weatherbasic.notification.NotificationHelper
 import com.example.weatherbasic.ui.WeatherSharedViewModel
@@ -66,6 +67,8 @@ class HomeFragment : Fragment() {
                 fetchDeviceLocationIfNeeded()
             } else {
                 Log.d("HomeFragment", "Location permission denied")
+                //chuyển ui về trạng thái không có thành phố hiện tại
+                sharedViewModel.setNoCurrentCity()
             }
         }
 
@@ -136,7 +139,18 @@ class HomeFragment : Fragment() {
         setUpView()
         setUpBackGround()
         debugWork()
+        //testCallAi()
     }
+
+//    private fun testCallAi() {
+//        sharedViewModel.explainWeatherFlow.observe(viewLifecycleOwner){
+//            when(it){
+//                Resource.Loading -> Log.d("testCallAi", "Loading")
+//                is Resource.Error -> Log.d("testCallAi", "Error: ${it.message}")
+//                is Resource.Success -> Log.d("testCallAi", "Success: ${it.data.explanation}")
+//            }
+//        }
+//    }
 
     private fun debugWork() {
         // tạo request one-time
@@ -367,6 +381,12 @@ class HomeFragment : Fragment() {
 
                 R.id.btn_settings -> {
                     requestNotificationPermissionIfNeeded()
+                    true
+                }
+
+                R.id.btn_assistant -> {
+                    val action = HomeFragmentDirections.actionHomeFragmentToAssistantFragment(sharedViewModel.selectedKey.value?: "")
+                    navController.navigate(action)
                     true
                 }
 

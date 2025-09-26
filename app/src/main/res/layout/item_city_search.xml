@@ -42,7 +42,7 @@
             android:id="@+id/txt_country"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="@{cityData.country}"
+            android:text='@{cityData.administrativeArea + ", "+cityData.country}'
             android:textSize="@dimen/font_size_16sp"
             android:textColor="#888888"
             app:layout_constraintStart_toStartOf="@id/txt_city_name"

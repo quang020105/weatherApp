@@ -11,6 +11,7 @@ import android.widget.TextView
 import androidx.annotation.RequiresApi
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.coordinatorlayout.widget.CoordinatorLayout
+import androidx.core.content.ContextCompat
 import androidx.databinding.BindingAdapter
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -21,6 +22,10 @@ import com.example.weatherbasic.data.source.local.entity.CityEntity
 import com.example.weatherbasic.data.source.local.entity.DailyEntity
 import com.example.weatherbasic.data.source.local.entity.HourlyEntity
 import com.example.weatherbasic.data.source.remote.Resource
+import com.example.weatherbasic.data.source.remote.api.ExplainByLocationResponse
+import com.example.weatherbasic.data.source.remote.api.Recommendation
+import com.example.weatherbasic.data.source.remote.api.RecommendationsByLocationResponse
+import com.example.weatherbasic.ui.assistant.RecommendationsAdapter
 import com.example.weatherbasic.ui.widgets.chart.HourlyForecastChart
 import com.example.weatherbasic.ui.widgets.chart.PercentChart
 import com.example.weatherbasic.ui.home.DailyAdapter
@@ -36,6 +41,9 @@ import com.example.weatherbasic.ui.widgets.windcompass.WindCompassView
 import com.example.weatherbasic.utils.Utils
 import com.facebook.shimmer.ShimmerFrameLayout
 import com.github.mikephil.charting.charts.LineChart
+import com.google.android.material.card.MaterialCardView
+import com.google.android.material.chip.Chip
+import org.w3c.dom.Text
 
 @BindingAdapter("hourlyTemp")
 fun bindHourlyDataTemp(chart: HourlyForecastChart, resource:List<HourlyEntity>) {
@@ -221,13 +229,15 @@ fun bindUILoadingWeatherNoCache(
 fun bindHideContainerWhileLoadingGps(
     cdtView: CoordinatorLayout,
     uiState: HomeUiState
-){
+) {
     val header = cdtView.findViewById<ConstraintLayout>(R.id.weather_header)
     val content = cdtView.findViewById<FrameLayout>(R.id.contentFrame)
+    val noCityContainer = cdtView.findViewById<FrameLayout>(R.id.no_city_container)
     val txtLocation = header.findViewById<TextView>(R.id.txt_location)
     val txtTempFluctuation = header.findViewById<TextView>(R.id.txt_temp_fluctuation)
     val txtTemperature = header.findViewById<TextView>(R.id.txt_temperature)
-    if(uiState == HomeUiState.LoadingLocation){
+    val txtDesc = noCityContainer.findViewById<TextView>(R.id.txt_desc)
+    if (uiState == HomeUiState.LoadingLocation) {
         txtLocation.visibility = View.GONE
         txtTempFluctuation.visibility = View.GONE
         txtTemperature.visibility = View.GONE
@@ -238,4 +248,89 @@ fun bindHideContainerWhileLoadingGps(
         txtTemperature.visibility = View.VISIBLE
         content.visibility = View.VISIBLE
     }
+
+    when (uiState) {
+        HomeUiState.NoCurrentCity -> {
+            header.visibility = View.GONE
+            content.visibility = View.GONE
+            noCityContainer.visibility = View.VISIBLE
+        }
+        HomeUiState.Error("Không thể xác định vị trí. Vui lòng kết nối internet và thử lại") -> {
+            header.visibility = View.GONE
+            content.visibility = View.GONE
+            txtDesc.text = HomeUiState.Error("Không thể xác định vị trí. Vui lòng kết nối internet và thử lại").message
+            noCityContainer.visibility = View.VISIBLE
+        }
+        else -> {
+            header.visibility = View.VISIBLE
+            content.visibility = View.VISIBLE
+            noCityContainer.visibility = View.GONE
+        }
+    }
+}
+
+@BindingAdapter("resourceExplain")
+fun bindExplainForText(
+    view: ConstraintLayout,
+    resource: Resource<ExplainByLocationResponse?>
+){
+    val txtTitle = view.findViewById<TextView>(R.id.txt_headline)
+    val txtContent = view.findViewById<TextView>(R.id.txt_explanation_content)
+    val txtChip = view.findViewById<Chip>(R.id.chip_confidence)
+    when(resource){
+        is Resource.Loading ->{
+            //todo
+        }
+        is Resource.Success -> {
+            txtTitle.text = resource.data?.explanation?.headline ?: "Trợ lý đang cố gắng phân tích..."
+            txtContent.text = resource.data?.explanation?.explanation ?: "Trợ lý đang cố gắng phân tích..."
+            txtChip.text = resource.data?.explanation?.confidence ?: "Non"
+        }
+        is Resource.Error -> {
+            //todo
+        }
+    }
+}
+
+@BindingAdapter("resourceRec")
+fun RecyclerView.bindRcvRecommendation(
+    resource: Resource<RecommendationsByLocationResponse?>
+) {
+    adapter = RecommendationsAdapter()
+    when(resource){
+        is Resource.Loading ->{
+            //todo
+        }
+        is Resource.Success -> {
+            val data = resource.data?.recommendations ?: emptyList()
+            (adapter as RecommendationsAdapter).submitList(data)
+        }
+        is Resource.Error -> {
+            //todo
+        }
+    }
+}
+
+@BindingAdapter("iconName")
+fun setIcon(
+    img: ImageView,
+    iconName: String?
+){
+    img.setImageResource(Utils.mapIconNameToDrawable(iconName ?: ""))
+}
+
+@BindingAdapter("priority")
+fun setPriorityChipBackGround(
+    chip: Chip,
+    priority: Int
+){
+    val colorRes = when(priority){
+        1 -> R.color.priority_1
+        2 -> R.color.priority_2
+        3 -> R.color.priority_3
+        4 -> R.color.priority_4
+        5 -> R.color.priority_5
+        else -> R.color.white
+    }
+    chip.chipBackgroundColor = ContextCompat.getColorStateList(chip.context, colorRes)
 }

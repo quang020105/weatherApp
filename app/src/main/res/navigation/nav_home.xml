@@ -31,6 +31,9 @@
             app:exitAnim="@anim/exit_to_left"
             app:popEnterAnim="@anim/pop_enter_from_left"
             app:popExitAnim="@anim/pop_exit_to_right" />
+        <action
+            android:id="@+id/action_homeFragment_to_assistantFragment"
+            app:destination="@id/assistantFragment" />
     </fragment>
     <fragment
         android:id="@+id/locationManageFragment"
@@ -56,4 +59,13 @@
         android:name="com.example.weatherbasic.ui.detail.WeatherDetailFragment"
         android:label="fragment_weather_detail"
         tools:layout="@layout/fragment_weather_detail" />
+    <fragment
+        android:id="@+id/assistantFragment"
+        android:name="com.example.weatherbasic.ui.assistant.AssistantFragment"
+        android:label="fragment_assistant"
+        tools:layout="@layout/fragment_assistant" >
+        <argument
+            android:name="locationKey"
+            app:argType="string" />
+    </fragment>
 </navigation>

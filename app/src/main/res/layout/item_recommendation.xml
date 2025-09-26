@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+    <data>
+        <import type="com.example.weatherbasic.utils.Utils"/>
+        <variable
+            name="recommendation"
+            type="com.example.weatherbasic.data.source.remote.api.Recommendation" />
+    </data>
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="2dp"
+        android:foreground="?attr/selectableItemBackground">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp">
+
+            <ImageView
+                android:id="@+id/img_rec"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:contentDescription="@string/desc_icon_recommendation"
+                app:layout_constraintBottom_toBottomOf="@+id/txt_rec_reason"
+                app:layout_constraintStart_toStartOf="parent"
+                app:iconName="@{recommendation.icon}"
+                app:layout_constraintTop_toTopOf="@+id/txt_rec_label"
+                tools:srcCompat="@drawable/ic_umbrella" />
+
+            <TextView
+                android:id="@+id/txt_rec_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="@dimen/margin_8"
+                android:text="@{recommendation.label}"
+                android:textAppearance="@style/TextAppearance.MaterialComponents.Subtitle2"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@id/chip_priority"
+                app:layout_constraintStart_toEndOf="@id/img_rec"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="Mang ô/áo mưa" />
+
+            <TextView
+                android:id="@+id/txt_rec_reason"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@{recommendation.why}"
+                android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@+id/txt_rec_label"
+                app:layout_constraintStart_toStartOf="@id/txt_rec_label"
+                app:layout_constraintTop_toBottomOf="@id/txt_rec_label"
+                tools:text="Vì có mưa rào 14:00–17:00" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_priority"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                tools:text="Cao"
+                app:chipStrokeWidth="1dp"
+                android:text="@{Utils.mapRecommendationFromIntToString(recommendation.priority)}"
+                app:chipCornerRadius="12dp"
+                app:priority="@{recommendation.priority}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</layout>

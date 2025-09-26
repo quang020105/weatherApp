@@ -15,6 +15,8 @@ import com.example.weatherbasic.data.source.local.entity.DailyEntity
 import com.example.weatherbasic.data.source.local.entity.HourlyEntity
 import com.example.weatherbasic.data.source.local.entity.ImportantWeatherEntity
 import com.example.weatherbasic.data.source.remote.Resource
+import com.example.weatherbasic.data.source.remote.api.ExplainByLocationRequest
+import com.example.weatherbasic.data.source.remote.api.ExplainByLocationResponse
 import com.example.weatherbasic.data.source.remote.mapper.toCityWeather
 import com.example.weatherbasic.data.source.repository.LocalRepository
 import com.example.weatherbasic.data.source.repository.WeatherRepository
@@ -90,6 +92,15 @@ class WeatherSharedViewModel @Inject constructor(
         }
     }
 
+    val explainWeatherFlow: LiveData<Resource<ExplainByLocationResponse>> = _selectedKey.switchMap { key ->
+        if(key.isNullOrEmpty()){
+            MutableLiveData(Resource.Error("Không có key"))
+        } else {
+            Log.d("testCallAi", "locationKey: ${ExplainByLocationRequest(key)}")
+            remoteRepo.getExplainByLocation(ExplainByLocationRequest(key)).asLiveData()
+        }
+    }
+
 //    init {
 //        viewModelScope.launch {
 //            val lastSelectedKey = dataStoreManager.getLastSelectedKeyFlow().firstOrNull()
@@ -101,6 +112,10 @@ class WeatherSharedViewModel @Inject constructor(
 //            }
 //        }
 //    }
+
+    fun setNoCurrentCity(){
+        _homeUiState.value = HomeUiState.NoCurrentCity
+    }
 
     fun setSelectedByKey(key: String, fetchIfNeed: Boolean = false, hasCache: Boolean) {
         Log.d("lastKey", "key: $key")
@@ -164,12 +179,14 @@ class WeatherSharedViewModel @Inject constructor(
 
                         is Resource.Error -> {
                             Log.d("loadKeyByLatLon", "error: ${res.message}")
+                            _homeUiState.postValue(HomeUiState.Error("Không thể xác định vị trí. Vui lòng kết nối internet và thử lại"))
                             return@collect
                         }
                     }
                 }
                 true
             } ?: false
+            Log.d("loadKeyByLatLon", "success: $success")
             if(!success){
                 _homeUiState.postValue(HomeUiState.Error("Không thể lấy vị trí. Vui lòng thử lại"))
             }

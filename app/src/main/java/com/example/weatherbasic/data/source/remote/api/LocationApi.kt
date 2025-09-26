@@ -10,7 +10,7 @@ interface LocationApi {
     @GET("locations/v1/cities/search")
     suspend fun searchCities(
         @Query("q") query: String,
-        @Query("language") language: String? = "en-us"
+        @Query("language") language: String?
     ): Response<List<LocationDto>>
 
     @GET("locations/v1/cities/geoposition/search")
@@ -20,6 +20,7 @@ interface LocationApi {
 
     @GET("locations/v1/{key}")
     suspend fun getLocationByKey(
-        @Path("key") key: String
+        @Path("key") key: String,
+        @Query("language") language: String = "vi-vn"
     ): Response<LocationDto>
 }

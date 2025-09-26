@@ -36,6 +36,8 @@ android {
         buildConfigField  ("String", "WEATHER_12h_URL", "\"http://dataservice.accuweather.com/\"")
         //url thời tiết 5day tới
         //buildConfigField  ("String", "WEATHER_5D_URL", "\"http://dataservice.accuweather.com/\"")
+        //url backend server trên máy ảo
+        buildConfigField ("String", "WEATHER_AI_BASE_URL", "\"http://10.0.2.2:8080/\"")
     }
 
     buildTypes {

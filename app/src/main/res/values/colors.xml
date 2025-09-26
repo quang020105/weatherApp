@@ -16,6 +16,13 @@
     <color name="tint_add">#888888</color>
     <color name="splash_bg">#0D47A1</color>
 
+<!--    màu mức độ ưu tiên khuyến cáo người dùng về thời tiết-->
+    <color name="priority_1">#E0F7FA</color>
+    <color name="priority_2">#B2DFDB</color>
+    <color name="priority_3">#FFF59D</color>
+    <color name="priority_4">#FFCC80</color>
+    <color name="priority_5">#EF9A9A</color>
+
     <!-- skeleton -->
     <color name="skeleton_gray">#E6E6E6</color>
     <color name="skeleton_gray_light">#F2F2F2</color>

@@ -13,7 +13,7 @@ import com.example.weatherbasic.data.source.local.dao.WeatherDao
 import com.example.weatherbasic.data.source.local.entity.CurrentConditionEntity
 import com.example.weatherbasic.data.source.local.entity.ImportantWeatherEntity
 
-@Database(entities = [CityEntity::class, DailyEntity::class, HourlyEntity::class,CurrentConditionEntity::class, ImportantWeatherEntity::class], version = 9, exportSchema = false)
+@Database(entities = [CityEntity::class, DailyEntity::class, HourlyEntity::class,CurrentConditionEntity::class, ImportantWeatherEntity::class], version = 10, exportSchema = false)
 @TypeConverters(CurrentConditionConverter::class)
 abstract class WeatherDatabase: RoomDatabase() {
     abstract fun getWeatherDao(): WeatherDao

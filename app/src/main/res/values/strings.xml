@@ -31,4 +31,8 @@
     <string name="title_weather_warning">Cảnh báo thời tiết</string>
     <string name="desc_img_severity_warning">Ảnh mô tả mức độ cảnh báo</string>
     <string name="desc_loading">Đang xác định vị trí</string>
+    <string name="title_no_location">Thêm thành phố để xem dự báo thời tiết tại những nơi bạn quan tâm.</string>
+    <string name="title_ai_support">AI hỗ trợ</string>
+    <string name="text_note_on_suggestions">Lưu ý: Gợi ý từ AI chỉ mang tính tham khảo, có thể có sự nhầm lẫn. Hãy ưu tiên cảnh báo chính thức từ cơ quan khí tượng.</string>
+    <string name="desc_icon_recommendation">Icon gợi ý</string>
 </resources>

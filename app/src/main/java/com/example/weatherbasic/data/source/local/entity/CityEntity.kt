@@ -9,6 +9,7 @@ data class CityEntity(
     val locationKey: String,
     val name: String,
     val country: String,
+    val administrativeArea: String,
     var isFavorite: Boolean = true,
     var updateAt: Long? = null,
     val isSaved: Boolean = false
