@@ -1,5 +1,6 @@
 package com.example.weatherbasic.binding
 
+import android.annotation.SuppressLint
 import android.os.Build
 import android.util.Log
 import android.view.View
@@ -43,6 +44,7 @@ import com.facebook.shimmer.ShimmerFrameLayout
 import com.github.mikephil.charting.charts.LineChart
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.Chip
+import com.google.android.material.progressindicator.CircularProgressIndicator
 import org.w3c.dom.Text
 
 @BindingAdapter("hourlyTemp")
@@ -269,6 +271,7 @@ fun bindHideContainerWhileLoadingGps(
     }
 }
 
+@SuppressLint("SetTextI18n")
 @BindingAdapter("resourceExplain")
 fun bindExplainForText(
     view: ConstraintLayout,
@@ -279,7 +282,9 @@ fun bindExplainForText(
     val txtChip = view.findViewById<Chip>(R.id.chip_confidence)
     when(resource){
         is Resource.Loading ->{
-            //todo
+            txtTitle.text = "Trợ lý đang phân tích..."
+            txtContent.text = "Trợ lý đang phân tích..."
+            txtChip.text = "Chờ"
         }
         is Resource.Success -> {
             txtTitle.text = resource.data?.explanation?.headline ?: "Trợ lý đang cố gắng phân tích..."
@@ -287,7 +292,9 @@ fun bindExplainForText(
             txtChip.text = resource.data?.explanation?.confidence ?: "Non"
         }
         is Resource.Error -> {
-            //todo
+            txtTitle.text = "Không thể phân tích dữ liệu!"
+            txtContent.text = "Không thể phân tích dữ liệu!"
+            txtChip.text = "Non"
         }
     }
 }
@@ -308,6 +315,20 @@ fun RecyclerView.bindRcvRecommendation(
         is Resource.Error -> {
             //todo
         }
+    }
+}
+
+//hiển thị progress khi loading recommendation
+@BindingAdapter("resourceRec")
+fun bindLoadingRec(
+    progress: CircularProgressIndicator,
+    resource: Resource<RecommendationsByLocationResponse?>
+){
+    if(resource is Resource.Loading){
+        progress.isIndeterminate = true
+        progress.visibility = View.VISIBLE
+    } else {
+        progress.visibility = View.GONE
     }
 }
 

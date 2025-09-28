@@ -9,7 +9,9 @@ import com.example.weatherbasic.data.source.local.entity.CityEntity
 import com.example.weatherbasic.data.source.remote.Resource
 import com.example.weatherbasic.data.source.repository.LocalRepository
 import com.example.weatherbasic.data.source.repository.WeatherRepository
+import com.example.weatherbasic.di.AppScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -31,7 +33,8 @@ import javax.inject.Inject
 @HiltViewModel
 class SearchCitiesViewModel @Inject constructor(
     private val weatherRepo: WeatherRepository,
-    private val localRepo: LocalRepository
+    private val localRepo: LocalRepository,
+    @AppScope private val appScope: CoroutineScope
 ) : ViewModel() {
     // two-way data binding target (LiveData hỗ trợ two-way)
     val query = MutableLiveData<String>("")
@@ -106,11 +109,20 @@ class SearchCitiesViewModel @Inject constructor(
     }
 
     fun addNewCity(cityEntity: CityEntity){
-        viewModelScope.launch {
-            //localRepo.insertCity(cityEntity)
-            //fetch weather in background
-            viewModelScope.launch(Dispatchers.IO) {
+//        viewModelScope.launch {
+//            //localRepo.insertCity(cityEntity)
+//            //fetch weather in background
+//            viewModelScope.launch(Dispatchers.IO) {
+//                weatherRepo.fetchAndSaveWeatherForCity(locationKey = cityEntity.locationKey, force = true)
+//            }
+//        }
+
+        //chạy trong appScope để khi viewModel bị huỷ vẫn chạy tiếp đến khi hoàn thành
+        appScope.launch {
+            try{
                 weatherRepo.fetchAndSaveWeatherForCity(locationKey = cityEntity.locationKey, force = true)
+            } catch (e: Exception){
+                Log.e("SearchCitiesViewModel", "Error fetching weather for city ${cityEntity.locationKey}: ${e.message}")
             }
         }
     }

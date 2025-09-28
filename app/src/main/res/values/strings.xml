@@ -35,4 +35,5 @@
     <string name="title_ai_support">AI hỗ trợ</string>
     <string name="text_note_on_suggestions">Lưu ý: Gợi ý từ AI chỉ mang tính tham khảo, có thể có sự nhầm lẫn. Hãy ưu tiên cảnh báo chính thức từ cơ quan khí tượng.</string>
     <string name="desc_icon_recommendation">Icon gợi ý</string>
+    <string name="title_unable_to_analyze_data">Không thể phân tích dữ liệu</string>
 </resources>

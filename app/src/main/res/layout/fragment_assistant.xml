@@ -198,12 +198,24 @@
                     app:resourceRec="@{viewModel.recommendationsWeatherFlow}"
                     tools:listitem="@layout/item_recommendation" />
 
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/progress_recommendations"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:trackThickness="4dp"
+                    app:resourceRec="@{viewModel.recommendationsWeatherFlow}"
+                    app:layout_constraintTop_toTopOf="@id/rcv_recommendations"
+                    app:layout_constraintBottom_toBottomOf="@id/rcv_recommendations"
+                    app:layout_constraintStart_toStartOf="@id/rcv_recommendations"
+                    app:layout_constraintEnd_toEndOf="@id/rcv_recommendations" />
+
                 <!-- Disclaimer -->
                 <TextView
                     android:id="@+id/title_disclaimer"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="@dimen/margin_24"
                     android:alpha="0.8"
                     android:text="@string/text_note_on_suggestions"
                     android:textAppearance="@style/TextAppearance.MaterialComponents.Caption"

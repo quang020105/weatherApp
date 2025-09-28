@@ -68,7 +68,7 @@ class HomeFragment : Fragment() {
             } else {
                 Log.d("HomeFragment", "Location permission denied")
                 //chuyển ui về trạng thái không có thành phố hiện tại
-                //sharedViewModel.setNoCurrentCity()
+                sharedViewModel.setNoCurrentCity(true)
             }
         }
 

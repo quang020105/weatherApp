@@ -22,6 +22,9 @@ class AssistantViewModel @Inject constructor(
     private var _selectedKey: MutableLiveData<String?> = MutableLiveData()
     val selectedKey: LiveData<String?> = _selectedKey
 
+    private var _assUiState: MutableLiveData<AssistantUiState> = MutableLiveData(AssistantUiState.Idle)
+    val assUiState: LiveData<AssistantUiState> = _assUiState
+
     fun setSelectedKey(key: String?){
         _selectedKey.value = key
     }
