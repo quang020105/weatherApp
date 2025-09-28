@@ -191,27 +191,35 @@ class WeatherRepositoryImpl @Inject constructor(
                 //lấy thời tiết 12h tới từ API và cập nhật vào room
                 try{
                     val hourlyRes = hourlyApi.getHourly(locationKey)
+                    Log.d("fetchWeather", "hourlyRes: $hourlyRes")
                     if(hourlyRes.isSuccessful){
                         val data = hourlyRes.body().orEmpty()
                         val hourlyEntity = data.map { hourly -> hourly.toHourlyItem(context, locationKey) }
+                        Log.d("fetchWeather", "hourly: $hourlyEntity")
                         localDS.replaceHourlies(locationKey, hourlyEntity)
                     }
-                } catch(_:Exception){}
+                } catch(e: Exception){
+                    Log.d("fetchWeather", "error: ${e.message}")
+                }
 
                 //lấy thời tiết 5day tới từ API và cập nhật vào room
                 try {
                     val res = dailyApi.getAllDailyForecast("5", locationKey, true)
+                    Log.d("fetchWeather", "dailyRes: $res")
                     if(res.isSuccessful){
                         val data = res.body()
                         data?.let{
                             val dailyEntity = data.dailyForecasts.map{daily -> daily.toDailyItem(context, locationKey)}
+                            Log.d("fetchWeather", "daily: $dailyEntity")
                             localDS.replaceDailies(locationKey, dailyEntity)
                             //thời tiết quan trọng
                             val iptWeather = data.headline.toImportantWeather(locationKey)
                             localDS.insertImportantWeather(iptWeather)
                         }
                     }
-                } catch (_:Exception){}
+                } catch (e: Exception){
+                    Log.d("fetchWeather", "error: ${e.message}")
+                }
                 //cập nhật thời gian cập nhật dữ liệu thời tiết cho city lần cuối
                 localDS.updateCityUpdateAt(locationKey, System.currentTimeMillis())
             }

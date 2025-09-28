@@ -113,8 +113,12 @@ class WeatherSharedViewModel @Inject constructor(
 //        }
 //    }
 
-    fun setNoCurrentCity(){
-        _homeUiState.value = HomeUiState.NoCurrentCity
+    fun setNoCurrentCity(isNoCurrentCity: Boolean){
+        if(isNoCurrentCity){
+            _homeUiState.value = HomeUiState.NoCurrentCity
+        } else {
+            _homeUiState.value = HomeUiState.Idle
+        }
     }
 
     fun setSelectedByKey(key: String, fetchIfNeed: Boolean = false, hasCache: Boolean) {

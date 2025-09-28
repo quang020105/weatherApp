@@ -72,9 +72,6 @@ class LocationManageFragment : Fragment() {
 
         locationManageVM.selectedIds.observe(viewLifecycleOwner) {
             cityAdapter.selectedIds = it
-            if(it.size == 0){
-                sharedVM.setNoCurrentCity()
-            }
         }
 
         locationManageVM.isSelectionMode.observe(viewLifecycleOwner) {
@@ -83,6 +80,15 @@ class LocationManageFragment : Fragment() {
 
         sharedVM.selectedKey.observe(viewLifecycleOwner) {
             cityAdapter.currentKey = it
+        }
+
+        locationManageVM.weatherCityLiveData.observe(viewLifecycleOwner){ list ->
+            Log.d("uiState", "list: ${list?: "null"}")
+            if(list?.size == 0){
+                sharedVM.setNoCurrentCity(true)
+            } else {
+                sharedVM.setNoCurrentCity(false)
+            }
         }
 
 //        binding.cbSelectAll.setOnClickListener{
