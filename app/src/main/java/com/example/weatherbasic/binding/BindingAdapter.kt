@@ -17,6 +17,9 @@ import androidx.databinding.BindingAdapter
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.airbnb.lottie.LottieAnimationView
+import com.bumptech.glide.Glide
+import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
 import com.example.weatherbasic.R
 import com.example.weatherbasic.data.model.CityWeather
 import com.example.weatherbasic.data.source.local.entity.CityEntity
@@ -40,6 +43,7 @@ import com.example.weatherbasic.ui.search.SearchCitiesViewModel
 import com.example.weatherbasic.ui.widgets.tempstrip.TempStripView
 import com.example.weatherbasic.ui.widgets.windcompass.WindCompassView
 import com.example.weatherbasic.utils.Utils
+import com.example.weatherbasic.utils.WeatherBgUtils
 import com.facebook.shimmer.ShimmerFrameLayout
 import com.github.mikephil.charting.charts.LineChart
 import com.google.android.material.card.MaterialCardView
@@ -354,4 +358,46 @@ fun setPriorityChipBackGround(
         else -> R.color.white
     }
     chip.chipBackgroundColor = ContextCompat.getColorStateList(chip.context, colorRes)
+}
+
+//set BackGround cho home theo thời tiết
+@BindingAdapter("fragment", "cityWeather")
+fun setHomeBackground(
+    imgBg: ImageView,
+    fragment: Fragment,
+    cityWeather: CityWeather?
+) {
+    val conditionText = cityWeather?.weatherText ?: "quang đãng"
+    val isDayTime = cityWeather?.isDayTime ?: true
+    //chuyển weatherText thành ảnh
+    val bgRes =
+        WeatherBgUtils.pickBackGroundForWeather(conditionText, isDayTime = isDayTime)
+    //set background image
+    //binding.bgImgHome.crossfadeToDrawable(bgRes)
+    Glide.with(fragment).load(bgRes).transition(DrawableTransitionOptions.withCrossFade(400))
+        .into(imgBg)
+}
+
+//set lottie animation cho thời tiết nếu có mưa hoặc tuyết
+@BindingAdapter("cityWeather")
+fun setLottieWeatherAnimation(
+    lottie: LottieAnimationView,
+    cityWeather: CityWeather?
+){
+    val conditionText = cityWeather?.weatherText ?: "quang đãng"
+    val isRain = conditionText.contains("Mưa", ignoreCase = true) || conditionText.contains(
+        "mưa",
+        ignoreCase = true
+    )
+    val isSnow = conditionText.contains(
+        "Tuyết",
+        ignoreCase = true
+    ) || conditionText.contains("tuyết", ignoreCase = true)
+
+    val lottieRes = when {
+        isRain -> R.raw.rain_loop
+        isSnow -> R.raw.snow_loop
+        else -> null
+    }
+    WeatherBgUtils.playLottie(lottie, lottieRes)
 }

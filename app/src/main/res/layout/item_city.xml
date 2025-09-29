@@ -20,19 +20,19 @@
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:layout_marginBottom="4dp"
+        android:layout_marginTop="@dimen/margin_4"
+        android:layout_marginBottom="@dimen/margin_4"
         android:foreground="?attr/selectableItemBackground"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="2dp"
+        app:cardCornerRadius="@dimen/card_radius_16"
+        app:cardElevation="4dp"
         app:cardBackgroundColor="@color/card_blue"
         app:strokeWidth="0dp">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingStart="20dp"
-            android:paddingEnd="16dp">
+            android:paddingStart="@dimen/padding_20"
+            android:paddingEnd="@dimen/padding_16">
 
             <RadioButton
                 android:id="@+id/rdb_selection"
@@ -56,7 +56,7 @@
                 android:gravity="center"
                 android:text='@{String.valueOf(cityWeather.currentTempC) + "°"}'
                 android:textColor="@android:color/white"
-                android:textSize="36sp"
+                android:textSize="@dimen/font_size_36sp"
                 android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@+id/rdb_selection"
@@ -81,7 +81,7 @@
                 android:text="@{cityWeather.cityName}"
                 tools:text="Hà nội"
                 android:textColor="@android:color/white"
-                android:textSize="18sp"
+                android:textSize="@dimen/font_size_18sp"
                 android:textStyle="bold"
                 app:layout_constraintBottom_toTopOf="@+id/guideline3"
                 app:layout_constraintStart_toStartOf="parent"
@@ -94,27 +94,29 @@
                 android:layout_marginStart="@dimen/margin_8"
                 android:visibility="@{isCurrent ? View.VISIBLE : View.GONE}"
                 android:src="@drawable/ic_location_pin"
+                android:contentDescription="@string/desc_pin"
                 app:layout_constraintBottom_toBottomOf="@+id/txt_city_name"
                 app:layout_constraintStart_toEndOf="@+id/txt_city_name"
                 app:layout_constraintTop_toTopOf="@id/txt_city_name" />
 
             <TextView
-                android:id="@+id/tvCityDetail"
+                android:id="@+id/txt_city_detail"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/margin_24"
                 android:ellipsize="end"
                 android:maxLines="1"
-                app:minTemp="@{cityWeather.minTempC}"
-                app:maxTemp="@{cityWeather.maxTemp}"
-                app:weatherText="@{cityWeather.weatherText}"
-                tools:text="Nhiều mây 26°/37°"
                 android:textColor="#80FFFFFF"
-                android:textSize="14sp"
+                android:textSize="@dimen/font_size_14sp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/barrier_temp"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/guideline3" />
+                app:layout_constraintTop_toTopOf="@+id/guideline3"
+                app:maxTemp="@{cityWeather.maxTemp}"
+                app:minTemp="@{cityWeather.minTempC}"
+                app:weatherText="@{cityWeather.weatherText}"
+                tools:ignore="TextContrastCheck"
+                tools:text="Nhiều mây 26°/37°" />
 
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline3"

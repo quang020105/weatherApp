@@ -11,8 +11,8 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingStart="12dp"
-        android:paddingEnd="12dp">
+        android:paddingStart="@dimen/padding_12"
+        android:paddingEnd="@dimen/padding_12">
 
         <!-- Ngày -->
         <TextView
@@ -26,7 +26,7 @@
             android:maxLines="1"
             android:text="@{Utils.parseIsoToWeekday(dailyData.fullDate)}"
             android:textColor="@android:color/white"
-            android:textSize="14sp"
+            android:textSize="@dimen/font_size_14sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_chainStyle="spread_inside"
             app:layout_constraintStart_toStartOf="parent"
@@ -35,8 +35,8 @@
         <!-- Icon thời tiết -->
         <ImageView
             android:id="@+id/img_weather"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
+            android:layout_width="@dimen/size_icon_weather_item"
+            android:layout_height="@dimen/size_icon_weather_item"
             android:contentDescription="@string/desc_weather_icon"
             app:resId="@{dailyData.iconTemp}"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -52,7 +52,7 @@
             android:layout_marginStart="@dimen/margin_8"
             android:text='@{String.valueOf((int)dailyData.minTemp) + "°"}'
             android:textColor="@android:color/white"
-            android:textSize="13sp"
+            android:textSize="@dimen/font_size_14sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="@+id/guideline4"
             app:layout_constraintTop_toTopOf="parent" />
@@ -61,7 +61,7 @@
         <com.example.weatherbasic.ui.widgets.tempstrip.TempStripView
             android:id="@+id/fl_temp_bar"
             android:layout_width="0dp"
-            android:layout_height="8dp"
+            android:layout_height="@dimen/size_height_temp_strip"
             android:layout_marginStart="@dimen/margin_8"
             android:layout_marginEnd="@dimen/margin_8"
             android:clipChildren="true"
@@ -80,7 +80,7 @@
             android:layout_height="wrap_content"
             android:text='@{String.valueOf((int)dailyData.maxTemp) + "°"}'
             android:textColor="@android:color/white"
-            android:textSize="14sp"
+            android:textSize="@dimen/font_size_14sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />

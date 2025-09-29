@@ -20,34 +20,19 @@
         tools:context=".ui.detail.WeatherDetailFragment">
 
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvDates"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:clipToPadding="false"
-            android:orientation="horizontal"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:listitem="@layout/item_day" />
-
         <!-- Current date text -->
         <TextView
             android:id="@+id/txt_full_date"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
+            android:paddingStart="@dimen/padding_16"
+            android:paddingEnd="@dimen/padding_16"
             android:textColor="@color/white"
-            android:textSize="14sp"
+            android:textSize="@dimen/font_size_14sp"
             app:firstDailyFullDate="@{viewModel.dailyWeatherFlow}"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/rvDates" />
+            app:layout_constraintTop_toTopOf="parent" />
 
         <!-- Top block: temperature big + small icons row -->
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -80,6 +65,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text='@{String.valueOf((int)viewModel.cityWeatherFlow.maxTemp) + "°"}'
+                        android:textColor="@color/light_gray"
                         android:textSize="@dimen/font_size_36sp"
                         tools:text="29" />
 
@@ -87,20 +73,23 @@
                         android:id="@+id/txt_temp_secondary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
+                        android:layout_marginStart="@dimen/margin_8"
                         android:text='@{String.valueOf((int)viewModel.cityWeatherFlow.minTempC) + "°"}'
-                        android:textSize="18sp"
+                        android:textColor="@color/light_gray"
+                        android:textSize="@dimen/font_size_18sp"
+                        tools:ignore="TextContrastCheck"
                         tools:text="12" />
 
                 </LinearLayout>
 
                 <TextView
-                    android:id="@+id/tvWeatherPhrase"
+                    android:id="@+id/txt_weather_phrase"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="@dimen/margin_6"
                     android:text="@{viewModel.cityWeatherFlow.weatherText}"
-                    android:textSize="13sp"
+                    android:textColor="@color/light_yellow"
+                    android:textSize="@dimen/font_size_14sp"
                     tools:text="Mây từng đợt" />
             </LinearLayout>
 
@@ -126,9 +115,9 @@
             android:id="@+id/tvPrecipLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Khả năng có mưa"
+            android:text="@string/title_prob_rain"
             android:textColor="@color/white"
-            android:textSize="16sp"
+            android:textSize="@dimen/font_size_16sp"
             app:layout_constraintStart_toStartOf="@+id/hfc_forecast_temp"
             app:layout_constraintTop_toTopOf="@+id/guideline6" />
 
@@ -143,7 +132,7 @@
             android:layout_marginTop="@dimen/margin_8"
             android:layout_marginBottom="@dimen/margin_16"
             app:hourlyProbRain="@{viewModel.hourlyWeatherFlow}"
-            app:layout_constraintBottom_toTopOf="@+id/cardSummary"
+            app:layout_constraintBottom_toTopOf="@+id/card_summary"
             app:layout_constraintEnd_toEndOf="@+id/hfc_forecast_temp"
             app:layout_constraintHorizontal_bias="0.0"
             app:layout_constraintStart_toStartOf="@+id/tvPrecipLabel"
@@ -152,12 +141,12 @@
 
 
         <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardSummary"
+            android:id="@+id/card_summary"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_margin="12dp"
+            android:layout_margin="@dimen/margin_12"
             app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="12dp"
+            app:cardCornerRadius="@dimen/card_radius_12"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent">
@@ -165,13 +154,13 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="12dp">
+                android:padding="@dimen/padding_12">
 
                 <!-- Icon left -->
                 <ImageView
                     android:id="@+id/img_alert"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
+                    android:layout_width="@dimen/size_img_alert_detail"
+                    android:layout_height="@dimen/size_img_alert_detail"
                     android:contentDescription="@string/desc_img_severity_warning"
                     app:categoryWeather="@{viewModel.importantWeatherFlow.category}"
                     app:layout_constraintBottom_toBottomOf="@+id/txt_summary_title"
@@ -183,11 +172,11 @@
                     android:id="@+id/txt_summary_title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
+                    android:layout_marginStart="@dimen/margin_12"
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:text="@string/title_weather_warning"
-                    android:textSize="16sp"
+                    android:textSize="@dimen/font_size_16sp"
                     android:textStyle="bold"
                     app:layout_constraintEnd_toStartOf="@id/txt_severity_badge"
                     app:layout_constraintStart_toEndOf="@id/img_alert"
@@ -199,13 +188,13 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:background="@color/white"
-                    android:paddingStart="8dp"
-                    android:paddingTop="4dp"
-                    android:paddingEnd="8dp"
-                    android:paddingBottom="4dp"
+                    android:paddingStart="@dimen/padding_8"
+                    android:paddingTop="@dimen/padding_4"
+                    android:paddingEnd="@dimen/padding_8"
+                    android:paddingBottom="@dimen/padding_4"
                     android:text='@{"Mức " + viewModel.importantWeatherFlow.severity}'
-                    android:textColor="#757575"
-                    android:textSize="12sp"
+                    android:textColor="@color/light_gray"
+                    android:textSize="@dimen/font_size_12"
                     app:layout_constraintBaseline_toBaselineOf="@id/txt_summary_title"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@id/txt_summary_title" />
@@ -215,11 +204,11 @@
                     android:id="@+id/txt_content"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="@dimen/margin_8"
                     android:ellipsize="end"
                     android:maxLines="3"
                     android:text="@{viewModel.importantWeatherFlow.text}"
-                    android:textSize="14sp"
+                    android:textSize="@dimen/font_size_14sp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="@id/txt_summary_title"
                     app:layout_constraintTop_toBottomOf="@id/txt_summary_title" />

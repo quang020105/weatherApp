@@ -8,7 +8,7 @@
     </data>
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="wrap_content"
-        android:layout_height="120dp"
+        android:layout_height="@dimen/size_height_item_hourly"
         android:background="@android:color/transparent"
         android:clipToPadding="false"
         android:padding="@dimen/margin_16">
@@ -21,16 +21,16 @@
             android:fontFamily="sans-serif-medium"
             android:text="@{hourlyData.timeLabel}"
             android:textColor="@android:color/white"
-            android:textSize="12sp"
+            android:textSize="@dimen/font_size_12"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
 
         <ImageView
             android:id="@+id/ic_weather"
-            android:layout_width="26dp"
-            android:layout_height="26dp"
-            android:layout_marginTop="6dp"
+            android:layout_width="@dimen/size_img_weather_hourly"
+            android:layout_height="@dimen/size_img_weather_hourly"
+            android:layout_marginTop="@dimen/margin_6"
             android:contentDescription="@string/weather_icon"
             app:layout_constraintEnd_toEndOf="parent"
             app:resId="@{hourlyData.iconTemp}"
@@ -43,7 +43,7 @@
             android:id="@+id/txt_temp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="@dimen/margin_6"
             android:fontFamily="sans-serif-medium"
             android:text='@{String.valueOf((int)hourlyData.temp) + "°"}'
             android:textColor="@android:color/white"

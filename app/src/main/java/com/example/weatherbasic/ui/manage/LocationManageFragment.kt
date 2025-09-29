@@ -65,7 +65,7 @@ class LocationManageFragment : Fragment() {
             }
         )
 
-        binding.rvCities.adapter = cityAdapter
+        binding.rcvCities.adapter = cityAdapter
         locationManageVM.weatherCityLiveData.observe(viewLifecycleOwner) {
             cityAdapter.submitList(it)
         }

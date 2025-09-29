@@ -8,7 +8,7 @@
         motion:constraintSetEnd="@+id/end"
         motion:duration="0">  <!-- duration 0 vì tỉ lệ điều khiển bằng onSwipe -->
         <OnSwipe
-            motion:touchAnchorId="@id/detailScroll"
+            motion:touchAnchorId="@id/detail_scroll"
             motion:touchAnchorSide="top"
             motion:dragDirection="dragUp"
             />
@@ -23,12 +23,12 @@
                 motion:layout_constraintTop_toTopOf="parent"
                 motion:layout_constraintStart_toStartOf="parent"
                 motion:layout_constraintEnd_toEndOf="parent"
-                motion:layout_constraintBottom_toTopOf="@id/detailScroll"/>
+                motion:layout_constraintBottom_toTopOf="@id/detail_scroll"/>
             <PropertySet
                 motion:alpha="1"/>
         </Constraint>
 
-        <Constraint android:id="@id/detailScroll">
+        <Constraint android:id="@id/detail_scroll">
             <Layout
                 android:layout_width="0dp"
                 android:layout_height="0dp"
@@ -48,7 +48,7 @@
                 motion:layout_constraintTop_toTopOf="parent"
                 motion:layout_constraintStart_toStartOf="parent"
                 motion:layout_constraintEnd_toEndOf="parent"
-                motion:layout_constraintBottom_toTopOf="@id/detailScroll"/>
+                motion:layout_constraintBottom_toTopOf="@id/detail_scroll"/>
             <!-- alpha giảm về 0 -->
             <PropertySet
                 android:alpha="0"/>
@@ -57,7 +57,7 @@
                 android:translationY="-60dp"/>
         </Constraint>
 
-        <Constraint android:id="@id/detailScroll">
+        <Constraint android:id="@id/detail_scroll">
             <Layout
                 android:layout_width="0dp"
                 android:layout_height="0dp"

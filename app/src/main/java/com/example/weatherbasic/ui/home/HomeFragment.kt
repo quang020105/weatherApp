@@ -137,7 +137,7 @@ class HomeFragment : Fragment() {
         setUpScrollChange()
         setMenu()
         setUpView()
-        setUpBackGround()
+        //setUpBackGround()
         debugWork()
         //testCallAi()
         setHomeUiState()
@@ -193,86 +193,6 @@ class HomeFragment : Fragment() {
                     }
                 }
             }
-        }
-    }
-
-    private fun setUpBackGround() {
-        // Observe cityWeatherFlow to update background and layers
-        sharedViewModel.cityWeatherFlow.observe(viewLifecycleOwner) { cityWeather ->
-            // cityWeather may be null or default - guard it
-            val temp = cityWeather?.currentTempC ?: return@observe
-            val conditionText = cityWeather.weatherText
-            val isDayTime = cityWeather.isDayTime
-            //chuyển weatherText thành ảnh
-            val bgRes =
-                WeatherBgUtils.pickBackGroundForWeather(conditionText, isDayTime = isDayTime)
-            //set background image
-            //binding.bgImgHome.crossfadeToDrawable(bgRes)
-
-            Glide.with(this).load(bgRes).transition(DrawableTransitionOptions.withCrossFade(400)).into(binding.bgImgHome)
-
-            // compute target colors
-            //val (topColor, bottomColor) = tempToGradientColors(temp.toFloat())
-
-            // animate gradient on weatherHeader (ConstraintLayout)
-//            val target = intArrayOf(topColor, bottomColor)
-//            animateGradientBackground(binding.weatherHeader, currentGradColors, target) { c1, c2 ->
-//                // update current colors each frame so next animation starts from here
-//                currentGradColors = intArrayOf(c1, c2)
-//            }
-
-            // show/hide rain view & lottie depending on conditionText
-            val isRain = conditionText.contains("Mưa", ignoreCase = true) || conditionText.contains(
-                "mưa",
-                ignoreCase = true
-            )
-            val isSnow = conditionText.contains(
-                "Tuyết",
-                ignoreCase = true
-            ) || conditionText.contains("tuyết", ignoreCase = true)
-
-
-            //rainView để tùy chỉnh mưa
-//            if(isRain){
-//                binding.rainView.visibility = View.VISIBLE
-//                binding.rainView.setDensityFactor(1f)
-//                binding.rainView.setRunning(true)
-//            } else {
-//                //tắt rainView nếu không mưa
-//                binding.rainView.setRunning(false)
-//                binding.rainView.visibility = View.GONE
-//            }
-
-            // lottie: show if heavy rain or snow and you have asset
-            val lottieRes = when {
-                isRain -> R.raw.rain_loop
-                isSnow -> R.raw.snow_loop
-                else -> null
-            }
-            WeatherBgUtils.playLottie(binding.ltWeather, lottieRes)
-
-            //set màu cho các view
-//            UiAdaptiveUtils.adaptUiColorsForBackground(
-//                resources,
-//                bgRes,
-//                bgImageView = binding.bgImgHome,
-//                tintView = binding.bgTint,
-//                textViews = listOf(
-//                    binding.txtLocation,
-//                    binding.txtTempFluctuation,
-//                    binding.txtTemperature
-//                ),
-//                icons = listOf(),
-//                cards = listOf(
-//                    binding.cardForecast5d,
-//                    binding.cardForecast12h,
-//                    binding.cardUv,
-//                    binding.cardWind,
-//                    binding.cardHumidity,
-//                    binding.cardVisibility,
-//                    binding.cardRealFeelTemp
-//                )
-//            )
         }
     }
 

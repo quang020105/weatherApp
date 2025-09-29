@@ -21,6 +21,7 @@
         app:uiState="@{viewModel.homeUiState}"
         tools:context=".ui.home.HomeFragment">
 
+
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/weather_header"
             android:layout_width="match_parent"
@@ -34,10 +35,13 @@
                 android:layout_height="0dp"
                 android:contentDescription="@null"
                 android:scaleType="centerCrop"
+                app:cityWeather="@{viewModel.cityWeatherFlow}"
+                app:fragment="@{fragment}"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="ImageContrastCheck" />
 
 
             <com.airbnb.lottie.LottieAnimationView
@@ -45,6 +49,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:visibility="gone"
+                app:cityWeather="@{viewModel.cityWeatherFlow}"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -71,7 +76,7 @@
                 android:layout_height="wrap_content"
                 android:text="@{viewModel.cityWeatherFlow.cityName}"
                 android:textColor="@color/white"
-                android:textSize="@dimen/font_size_20sp"
+                android:textSize="@dimen/font_size_text_location_home"
                 app:layout_constraintBottom_toTopOf="@+id/txt_temperature"
                 app:layout_constraintStart_toStartOf="@+id/txt_temperature"
                 tools:text="Hà nội" />
@@ -81,12 +86,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/white"
-                android:textSize="@dimen/font_size_20sp"
+                android:textSize="@dimen/font_size_title_home"
                 app:layout_constraintStart_toStartOf="@+id/txt_temperature"
                 app:layout_constraintTop_toBottomOf="@+id/txt_temperature"
                 app:maxTemp="@{viewModel.cityWeatherFlow.maxTemp}"
                 app:minTemp="@{viewModel.cityWeatherFlow.minTempC}"
-                app:weatherText="@{viewModel.cityWeatherFlow.weatherText}" />
+                app:weatherText="@{viewModel.cityWeatherFlow.weatherText}"
+                tools:text="Nhiều mây 25°/45°" />
 
             <TextView
                 android:id="@+id/txt_temperature"
@@ -95,11 +101,11 @@
                 android:layout_gravity="center"
                 android:text='@{String.valueOf((int)viewModel.cityWeatherFlow.currentTempC) + "°"}'
                 android:textColor="@android:color/white"
-                android:textSize="@dimen/font_size_temperature"
+                android:textSize="@dimen/font_size_temperature_home"
                 app:layout_constraintBottom_toTopOf="@+id/guideline"
                 app:layout_constraintStart_toStartOf="@+id/guideline5"
                 app:layout_constraintTop_toTopOf="parent"
-                tools:text="33" />
+                tools:text="33°" />
 
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline"
@@ -121,13 +127,13 @@
                 android:id="@+id/small_progress_group"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/margin_16"
                 android:background="@drawable/bg_small_progress_round"
                 android:clipToPadding="false"
                 android:elevation="4dp"
                 android:gravity="center"
                 android:orientation="horizontal"
-                android:padding="8dp"
+                android:padding="@dimen/padding_8"
                 android:visibility="gone"
                 app:layout_constraintBottom_toTopOf="@+id/guideline"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -137,8 +143,8 @@
                 tools:visibility="visible">
 
                 <com.google.android.material.progressindicator.CircularProgressIndicator
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
+                    android:layout_width="@dimen/size_process_circular_home"
+                    android:layout_height="@dimen/size_process_circular_home"
                     android:contentDescription="@string/desc_loading"
                     android:indeterminate="true" />
 
@@ -146,10 +152,10 @@
                     android:id="@+id/txt_small_progress_gps"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:text="Đang xác định vị trí…"
+                    android:layout_marginStart="@dimen/margin_8"
+                    android:text="@string/title_loading_location"
                     android:textColor="@color/white"
-                    android:textSize="12sp" />
+                    android:textSize="@dimen/font_size_loading_location_home" />
             </LinearLayout>
 
 
@@ -171,7 +177,7 @@
                 android:layout_height="match_parent"
                 android:layout_gravity="bottom"
                 android:clipToPadding="false"
-                android:paddingTop="16dp"
+                android:paddingTop="@dimen/margin_16"
                 app:layout_anchor="@+id/weather_header"
                 app:layout_anchorGravity="center"
                 app:layout_behavior="@string/appbar_scrolling_view_behavior">
@@ -186,7 +192,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/margin_420"
                         android:orientation="vertical"
-                        android:padding="16dp">
+                        android:padding="@dimen/margin_16">
 
                         <LinearLayout
                             android:id="@+id/linearLayout"
@@ -204,7 +210,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 app:cardBackgroundColor="@color/white_card_universal"
-                                app:cardCornerRadius="16dp"
+                                app:cardCornerRadius="@dimen/card_radius_12"
                                 app:cardElevation="0dp"
                                 app:cardPreventCornerOverlap="false"
                                 app:cardUseCompatPadding="false"
@@ -221,14 +227,14 @@
                                         android:id="@+id/title_forecast"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:layout_marginBottom="8dp"
+                                        android:layout_marginBottom="@dimen/margin_8"
                                         android:paddingStart="@dimen/padding_16"
                                         android:paddingTop="@dimen/padding_16"
                                         android:text="@string/title_forecast_12h"
                                         android:textColor="@color/white"
                                         android:textSize="@dimen/font_size_20sp"
                                         app:drawableStartCompat="@drawable/ic_clock"
-                                        tools:ignore="RtlSymmetry" />
+                                        tools:ignore="RtlSymmetry,TextContrastCheck,TooDeepLayout" />
 
                                     <androidx.recyclerview.widget.RecyclerView
                                         android:id="@+id/rcv_forecast_12h"
@@ -256,10 +262,10 @@
                                 android:id="@+id/card_forecast_5d"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="12dp"
-                                android:padding="8dp"
+                                android:layout_marginTop="@dimen/margin_12"
+                                android:padding="@dimen/padding_8"
                                 app:cardBackgroundColor="@color/white_card_universal"
-                                app:cardCornerRadius="12dp"
+                                app:cardCornerRadius="@dimen/card_radius_12"
                                 app:cardElevation="0dp"
                                 app:strokeWidth="0dp">
 
@@ -274,11 +280,12 @@
                                         android:layout_height="wrap_content"
                                         android:layout_marginStart="@dimen/margin_16"
                                         android:layout_marginTop="@dimen/margin_8"
-                                        android:layout_marginBottom="8dp"
+                                        android:layout_marginBottom="@dimen/margin_8"
                                         android:text="@string/title_forecast_5d"
                                         android:textColor="@color/white"
                                         android:textSize="@dimen/font_size_20sp"
-                                        app:drawableStartCompat="@drawable/ic_calendar_white" />
+                                        app:drawableStartCompat="@drawable/ic_calendar_white"
+                                        tools:ignore="TextContrastCheck" />
 
                                     <androidx.recyclerview.widget.RecyclerView
                                         android:id="@+id/rcv_forecast_5d"
@@ -299,7 +306,7 @@
                         <View
                             android:id="@+id/view2"
                             android:layout_width="match_parent"
-                            android:layout_height="16dp"
+                            android:layout_height="@dimen/size_view_height"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@+id/linearLayout" />
@@ -319,75 +326,75 @@
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginBottom="12dp"
+                                android:layout_marginBottom="@dimen/margin_12"
                                 android:orientation="horizontal"
                                 android:weightSum="2">
 
                                 <com.google.android.material.card.MaterialCardView
                                     android:id="@+id/card_uv"
                                     android:layout_width="0dp"
-                                    android:layout_height="110dp"
-                                    android:layout_marginEnd="8dp"
+                                    android:layout_height="@dimen/size_height_card_home"
+                                    android:layout_marginEnd="@dimen/margin_8"
                                     android:layout_weight="1"
                                     app:cardBackgroundColor="@color/white_card_universal"
-                                    app:cardCornerRadius="@dimen/margin_16"
+                                    app:cardCornerRadius="@dimen/card_radius_16"
                                     app:strokeWidth="0dp">
 
                                     <LinearLayout
                                         android:layout_width="match_parent"
                                         android:layout_height="match_parent"
                                         android:orientation="vertical"
-                                        android:padding="24dp">
+                                        android:padding="@dimen/padding_24">
 
                                         <TextView
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
                                             android:text="@{viewModel.currentConditionFlow.uv.text}"
                                             android:textColor="@android:color/white"
-                                            android:textSize="18sp"
+                                            android:textSize="@dimen/font_size_18sp"
                                             android:textStyle="bold" />
 
                                         <TextView
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
-                                            android:layout_marginTop="6dp"
+                                            android:layout_marginTop="@dimen/margin_6"
                                             android:text="@string/title_uv"
                                             android:textColor="@android:color/white"
-                                            android:textSize="12sp" />
+                                            android:textSize="@dimen/font_size_12" />
                                     </LinearLayout>
                                 </com.google.android.material.card.MaterialCardView>
 
                                 <com.google.android.material.card.MaterialCardView
                                     android:id="@+id/card_humidity"
                                     android:layout_width="0dp"
-                                    android:layout_height="110dp"
-                                    android:layout_marginStart="8dp"
+                                    android:layout_height="@dimen/size_height_card_home"
+                                    android:layout_marginStart="@dimen/margin_8"
                                     android:layout_weight="1"
                                     app:cardBackgroundColor="@color/white_card_universal"
-                                    app:cardCornerRadius="@dimen/margin_16"
+                                    app:cardCornerRadius="@dimen/card_radius_16"
                                     app:strokeWidth="0dp">
 
                                     <LinearLayout
                                         android:layout_width="match_parent"
                                         android:layout_height="match_parent"
                                         android:orientation="vertical"
-                                        android:padding="24dp">
+                                        android:padding="@dimen/padding_24">
 
                                         <TextView
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
                                             android:text='@{viewModel.currentConditionFlow.humidity + " %"}'
                                             android:textColor="@android:color/white"
-                                            android:textSize="20sp"
+                                            android:textSize="@dimen/font_size_20sp"
                                             android:textStyle="bold" />
 
                                         <TextView
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
-                                            android:layout_marginTop="6dp"
+                                            android:layout_marginTop="@dimen/margin_6"
                                             android:text="@string/title_humidity"
                                             android:textColor="@android:color/white"
-                                            android:textSize="12sp" />
+                                            android:textSize="@dimen/font_size_12" />
                                     </LinearLayout>
                                 </com.google.android.material.card.MaterialCardView>
                             </LinearLayout>
@@ -396,45 +403,45 @@
                             <com.google.android.material.card.MaterialCardView
                                 android:id="@+id/card_wind"
                                 android:layout_width="match_parent"
-                                android:layout_height="132dp"
-                                android:layout_marginBottom="12dp"
+                                android:layout_height="@dimen/size_height_card_wind_home"
+                                android:layout_marginBottom="@dimen/margin_12"
                                 app:cardBackgroundColor="@color/white_card_universal"
-                                app:cardCornerRadius="@dimen/margin_16"
+                                app:cardCornerRadius="@dimen/card_radius_16"
                                 app:strokeWidth="0dp">
 
                                 <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:orientation="horizontal"
-                                    android:padding="12dp">
+                                    android:padding="@dimen/padding_12">
 
                                     <LinearLayout
                                         android:layout_width="0dp"
                                         android:layout_height="match_parent"
                                         android:layout_weight="1"
                                         android:orientation="vertical"
-                                        android:padding="12dp">
+                                        android:padding="@dimen/padding_12">
 
                                         <TextView
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
                                             android:text='@{String.valueOf(viewModel.currentConditionFlow.wind.speed) + " km/h"}'
                                             android:textColor="@android:color/white"
-                                            android:textSize="18sp"
+                                            android:textSize="@dimen/font_size_18sp"
                                             android:textStyle="bold" />
 
                                         <TextView
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
-                                            android:layout_marginTop="6dp"
+                                            android:layout_marginTop="@dimen/margin_6"
                                             android:text="@{viewModel.currentConditionFlow.wind.direction}"
                                             android:textColor="@android:color/white"
-                                            android:textSize="12sp" />
+                                            android:textSize="@dimen/font_size_12" />
                                     </LinearLayout>
 
                                     <com.example.weatherbasic.ui.widgets.windcompass.WindCompassView
-                                        android:layout_width="100dp"
-                                        android:layout_height="100dp"
+                                        android:layout_width="@dimen/size_wind_compass"
+                                        android:layout_height="@dimen/size_wind_compass"
                                         android:contentDescription="@string/title_wind_direction"
                                         app:direction="@{viewModel.currentConditionFlow.wind.directionDegree}"
                                         app:speed="@{viewModel.currentConditionFlow.wind.speed}" />
@@ -445,75 +452,75 @@
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginBottom="12dp"
+                                android:layout_marginBottom="@dimen/margin_12"
                                 android:orientation="horizontal"
                                 android:weightSum="2">
 
                                 <com.google.android.material.card.MaterialCardView
                                     android:id="@+id/card_real_feel_temp"
                                     android:layout_width="0dp"
-                                    android:layout_height="100dp"
-                                    android:layout_marginEnd="8dp"
+                                    android:layout_height="@dimen/size_height_card_realfell_home"
+                                    android:layout_marginEnd="@dimen/margin_8"
                                     android:layout_weight="1"
                                     app:cardBackgroundColor="@color/white_card_universal"
-                                    app:cardCornerRadius="@dimen/margin_16"
+                                    app:cardCornerRadius="@dimen/card_radius_16"
                                     app:strokeWidth="0dp">
 
                                     <LinearLayout
                                         android:layout_width="match_parent"
                                         android:layout_height="match_parent"
                                         android:orientation="vertical"
-                                        android:padding="24dp">
+                                        android:padding="@dimen/padding_24">
 
                                         <TextView
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
                                             android:text='@{String.valueOf((int)viewModel.currentConditionFlow.realFeelTempC) + "°"}'
                                             android:textColor="@android:color/white"
-                                            android:textSize="18sp"
+                                            android:textSize="@dimen/font_size_18sp"
                                             android:textStyle="bold" />
 
                                         <TextView
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
-                                            android:layout_marginTop="6dp"
+                                            android:layout_marginTop="@dimen/margin_6"
                                             android:text="@string/title_real_feel"
                                             android:textColor="@android:color/white"
-                                            android:textSize="12sp" />
+                                            android:textSize="@dimen/font_size_12" />
                                     </LinearLayout>
                                 </com.google.android.material.card.MaterialCardView>
 
                                 <com.google.android.material.card.MaterialCardView
                                     android:id="@+id/card_visibility"
                                     android:layout_width="0dp"
-                                    android:layout_height="100dp"
-                                    android:layout_marginStart="8dp"
+                                    android:layout_height="@dimen/size_height_card_realfell_home"
+                                    android:layout_marginStart="@dimen/margin_8"
                                     android:layout_weight="1"
                                     app:cardBackgroundColor="@color/white_card_universal"
-                                    app:cardCornerRadius="@dimen/margin_16"
+                                    app:cardCornerRadius="@dimen/card_radius_16"
                                     app:strokeWidth="0dp">
 
                                     <LinearLayout
                                         android:layout_width="match_parent"
                                         android:layout_height="match_parent"
                                         android:orientation="vertical"
-                                        android:padding="24dp">
+                                        android:padding="@dimen/margin_24">
 
                                         <TextView
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
                                             android:text='@{String.valueOf(viewModel.currentConditionFlow.visibility) + "km"}'
                                             android:textColor="@android:color/white"
-                                            android:textSize="18sp"
+                                            android:textSize="@dimen/font_size_18sp"
                                             android:textStyle="bold" />
 
                                         <TextView
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
-                                            android:layout_marginTop="6dp"
+                                            android:layout_marginTop="@dimen/margin_6"
                                             android:text="@string/title_visibility"
                                             android:textColor="@android:color/white"
-                                            android:textSize="12sp" />
+                                            android:textSize="@dimen/font_size_12" />
                                     </LinearLayout>
                                 </com.google.android.material.card.MaterialCardView>
                             </LinearLayout>
@@ -558,12 +565,12 @@
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="24dp">
+                    android:padding="@dimen/padding_24">
 
                     <!-- biểu tượng hoặc placeholder lớn -->
                     <ImageView
-                        android:layout_width="96dp"
-                        android:layout_height="96dp"
+                        android:layout_width="@dimen/size_img_placeholder_home"
+                        android:layout_height="@dimen/size_img_placeholder_home"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_sunny"
                         app:tint="@color/white" />
@@ -572,17 +579,17 @@
                         android:id="@+id/txt_skeleton_message"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:text="Đang tải dữ liệu thời tiết…"
+                        android:layout_marginTop="@dimen/margin_16"
+                        android:text="@string/title_loading_weather_data"
                         android:textColor="@color/white"
-                        android:textSize="16sp" />
+                        android:textSize="@dimen/font_size_16sp" />
 
                     <Button
                         android:id="@+id/btn_skeleton_retry"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="20dp"
-                        android:text="Thử lại"
+                        android:layout_marginTop="@dimen/margin_20"
+                        android:text="@string/title_retry"
                         android:visibility="gone" />
                 </LinearLayout>
             </FrameLayout>
@@ -606,17 +613,17 @@
                 android:layout_height="match_parent"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:padding="24dp">
+                android:padding="@dimen/padding_24">
 
                 <TextView
                     android:id="@+id/txt_desc"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginBottom="@dimen/margin_8"
                     android:gravity="center"
                     android:text="@string/title_no_location"
-                    android:textSize="@dimen/font_size_18sp"
-                    android:textColor="@color/white" />
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/font_size_18sp" />
 
             </LinearLayout>
         </FrameLayout>

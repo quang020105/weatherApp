@@ -30,5 +30,8 @@
     <color name="small_progress_bg">#66000000</color> <!-- 40% black -->
 
     <!-- overlay color (đã dùng trong XML mẫu) -->
-    <color name="black_trans_60">#99000000</color> <!-- ~60% black -->
+    <color name="black_trans_60">#99000000</color>
+    <color name="light_yelow">#FFEB3B</color>
+    <color name="light_yellow">#FFEB3B</color>
+    <color name="light_gray">#757575</color> <!-- ~60% black -->
 </resources>

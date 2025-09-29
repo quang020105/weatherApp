@@ -36,4 +36,12 @@
     <string name="text_note_on_suggestions">Lưu ý: Gợi ý từ AI chỉ mang tính tham khảo, có thể có sự nhầm lẫn. Hãy ưu tiên cảnh báo chính thức từ cơ quan khí tượng.</string>
     <string name="desc_icon_recommendation">Icon gợi ý</string>
     <string name="title_unable_to_analyze_data">Không thể phân tích dữ liệu</string>
+    <string name="title_loading_location">Đang xác định vị trí…</string>
+    <string name="title_loading_weather_data">Đang tải dữ liệu thời tiết…</string>
+    <string name="title_retry">Thử lại</string>
+    <string name="title_prob_rain">Khả năng có mưa</string>
+    <string name="title_explain">Bản tin</string>
+    <string name="title_label_note">Dữ liệu được phân tích từ AccuWeather</string>
+    <string name="title_recommenditions">Gợi ý hành động</string>
+    <string name="desc_pin">Đánh dấu địa điểm hiện tại</string>
 </resources>

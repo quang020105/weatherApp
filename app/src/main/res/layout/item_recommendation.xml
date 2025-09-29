@@ -11,20 +11,20 @@
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        app:cardCornerRadius="12dp"
+        android:layout_marginTop="@dimen/margin_8"
+        app:cardCornerRadius="@dimen/card_radius_12"
         app:cardElevation="2dp"
         android:foreground="?attr/selectableItemBackground">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="12dp">
+            android:padding="@dimen/padding_12">
 
             <ImageView
                 android:id="@+id/img_rec"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
+                android:layout_width="@dimen/size_img_weather_recommendation"
+                android:layout_height="@dimen/size_img_weather_recommendation"
                 android:contentDescription="@string/desc_icon_recommendation"
                 app:layout_constraintBottom_toBottomOf="@+id/txt_rec_reason"
                 app:layout_constraintStart_toStartOf="parent"
@@ -36,7 +36,7 @@
                 android:id="@+id/txt_rec_label"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
+                android:layout_marginStart="@dimen/margin_12"
                 android:layout_marginEnd="@dimen/margin_8"
                 android:text="@{recommendation.label}"
                 android:textAppearance="@style/TextAppearance.MaterialComponents.Subtitle2"
@@ -50,7 +50,7 @@
                 android:id="@+id/txt_rec_reason"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="@dimen/margin_4"
                 android:text="@{recommendation.why}"
                 android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"
                 app:layout_constraintBottom_toBottomOf="parent"
@@ -66,7 +66,7 @@
                 tools:text="Cao"
                 app:chipStrokeWidth="1dp"
                 android:text="@{Utils.mapRecommendationFromIntToString(recommendation.priority)}"
-                app:chipCornerRadius="12dp"
+                app:chipCornerRadius="@dimen/card_radius_12"
                 app:priority="@{recommendation.priority}"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
