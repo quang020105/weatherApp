@@ -9,7 +9,7 @@
         android:title="@string/title_add_location"
         app:showAsAction="ifRoom|withText" />
     <item
-        android:id="@+id/btn_settings"
+        android:id="@+id/btn_notification_mode"
         android:icon="@drawable/ic_settings"
         android:title="@string/title_settings"
         app:showAsAction="ifRoom|withText" />

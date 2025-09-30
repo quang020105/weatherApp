@@ -67,6 +67,7 @@
                 android:drawablePadding="@dimen/padding_8"
                 android:focusable="false"
                 android:focusableInTouchMode="false"
+                android:textColor="?attr/colorOnBackground"
                 android:inputType="text"
                 android:paddingStart="@dimen/padding_12"
                 android:paddingEnd="@dimen/padding_12"

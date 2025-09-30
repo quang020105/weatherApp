@@ -121,6 +121,9 @@ dependencies {
     implementation(libs.hilt.android)
     implementation(libs.androidx.hilt.work)
     ksp(libs.hilt.android.compiler)
+    //hỗ trợ inject hilt trong work
+    ksp(libs.androidx.hilt.compiler)
+    ksp(libs.hilt.compiler)
 
     //test Unit
     testImplementation (libs.robolectric.robolectric)

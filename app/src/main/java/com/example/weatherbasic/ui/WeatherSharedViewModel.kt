@@ -178,6 +178,10 @@ class WeatherSharedViewModel @Inject constructor(
                                 setSelectedByKey(key = locationKey, fetchIfNeed = fetchIfNeed, hasCache = false)
                             }
                             Log.d("loadKeyByLatLon", "success: $locationKey")
+                            //lưu key vào dataStore sau khi có vị trí
+                            locationKey?.let {
+                                dataStoreManager.saveLastSelectedKey(locationKey)
+                            }
                             return@collect
                         }
 
@@ -206,7 +210,8 @@ class WeatherSharedViewModel @Inject constructor(
         }
 
         viewModelScope.launch(Dispatchers.IO) {
-            dataStoreManager.clearAll()
+            ////
+            dataStoreManager.clearLastSelectedKey()
         }
     }
 }

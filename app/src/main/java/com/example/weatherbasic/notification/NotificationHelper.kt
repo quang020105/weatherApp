@@ -45,10 +45,9 @@ class NotificationHelper @Inject constructor(
         pendingIntent: PendingIntent? = null
     ){
         val builder = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_weather_alert)
-            .setContentTitle("Weather Basic")
-            .setContentText(messageLocation)
-            .setSubText("$messageTemp · $messageDesc")
+            .setSmallIcon(R.drawable.ic_show_notification)
+            .setContentTitle(messageLocation)
+            .setContentText("$messageDesc · $messageTemp")
             .setAutoCancel(true)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
 

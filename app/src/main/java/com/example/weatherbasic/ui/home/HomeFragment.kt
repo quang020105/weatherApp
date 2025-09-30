@@ -9,34 +9,32 @@ import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.Menu
+import android.view.MenuInflater
+import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import androidx.core.view.MenuProvider
 import androidx.core.widget.NestedScrollView
+import androidx.datastore.dataStore
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
-import com.bumptech.glide.Glide
-import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
 import com.example.weatherbasic.R
 import com.example.weatherbasic.background.WeatherSyncWorker
 import com.example.weatherbasic.background.WorkScheduler
 import com.example.weatherbasic.data.source.local.entity.HourlyEntity
-import com.example.weatherbasic.data.source.remote.Resource
 import com.example.weatherbasic.databinding.FragmentHomeBinding
-import com.example.weatherbasic.notification.NotificationHelper
 import com.example.weatherbasic.ui.WeatherSharedViewModel
 import com.example.weatherbasic.ui.extensions.setUpMenu
-import com.example.weatherbasic.utils.UiAdaptiveUtils
-import com.example.weatherbasic.utils.WeatherBgUtils
-import com.example.weatherbasic.utils.WeatherBgUtils.crossfadeToDrawable
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationCallback
 import com.google.android.gms.location.LocationRequest
@@ -44,15 +42,17 @@ import com.google.android.gms.location.LocationResult
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.google.android.material.snackbar.Snackbar
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
-
+@AndroidEntryPoint
 class HomeFragment : Fragment() {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
     private val sharedViewModel: WeatherSharedViewModel by activityViewModels()
     private val homeViewModel: HomeViewModel by viewModels()
     private val navController: NavController by lazy { findNavController() }
+    private var notificationMenuItem: MenuItem? = null
 
     private lateinit var fusedLocationClient: FusedLocationProviderClient
     private lateinit var locationRequest: LocationRequest
@@ -76,15 +76,21 @@ class HomeFragment : Fragment() {
     private val notificationLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()){granted ->
         if(granted){
             //bật trạng thái thông báo
-            homeViewModel.setNotificationStatus(!homeViewModel.notificationStatus.value!!)
+            //homeViewModel.setNotificationStatus(!homeViewModel.notificationStatus.value!!)
+            homeViewModel.setNotificationStatus(true)
+            Log.d("WeatherApplication", "Notification permission granted")
             //khởi tạo workManager
-            WorkScheduler.schedulePeriodicWork(requireContext())
+            //WorkScheduler.schedulePeriodicWork(requireContext())
+//            WorkManager.getInstance(requireContext())
+//                .enqueue(OneTimeWorkRequestBuilder<WeatherSyncWorker>().build())
             Snackbar.make(
                 binding.root,
-                "Thông báo đã được bật",
+                "Bạn đã cho phép nhận thông báo và đồng bộ dữ liệu",
                 Snackbar.LENGTH_LONG
             ).show()
         } else {
+            homeViewModel.setNotificationStatus(false)
+            Log.d("WeatherApplication", "Notification permission denied")
             //nếu user chặn vĩnh viễn thì thông báo phải vào cài đặt để bật
             if(!shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)){
                 Snackbar.make(
@@ -135,12 +141,78 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setUpScrollChange()
-        setMenu()
+        //setMenu()
+        setMenuModern()
         setUpView()
         //setUpBackGround()
-        debugWork()
+        //debugWork()
         //testCallAi()
         setHomeUiState()
+        observerNotification()
+    }
+
+    private fun setMenuModern() {
+        requireActivity().addMenuProvider(object : MenuProvider {
+            override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
+                menuInflater.inflate(R.menu.menu_home, menu)
+                notificationMenuItem = menu.findItem(R.id.btn_notification_mode)
+                val enabled = homeViewModel.notificationStatus.value ?: false
+                updateMenu(enabled)
+            }
+
+            override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+                return when (menuItem.itemId) {
+                    R.id.btn_add -> {
+                        navController.navigate(R.id.action_homeFragment_to_locationManageFragment)
+                        true
+                    }
+
+                    R.id.btn_notification_mode -> {
+                        notificationMenuItem = menuItem
+                        requestNotificationPermissionIfNeeded()
+                        true
+                    }
+
+                    R.id.btn_assistant -> {
+                        val action = HomeFragmentDirections.actionHomeFragmentToAssistantFragment(sharedViewModel.selectedKey.value?: "")
+                        navController.navigate(action)
+                        true
+                    }
+
+                    else -> false
+                }
+            }
+        }, viewLifecycleOwner, Lifecycle.State.RESUMED)
+    }
+
+    private fun observerNotification() {
+        homeViewModel.notificationStatus.observe(viewLifecycleOwner){ status ->
+            Log.d("WeatherApplication", "status: $status")
+            updateMenu(status)
+            if(status){
+                WorkScheduler.schedulePeriodicWork(requireContext())
+//                WorkManager.getInstance(requireContext())
+//                    .enqueue(OneTimeWorkRequestBuilder<WeatherSyncWorker>().build())
+//                Snackbar.make(
+//                    binding.root,
+//                    "Thông báo đã được bật nhé",
+//                    Snackbar.LENGTH_LONG
+//                ).show()
+            } else {
+                WorkScheduler.cancel(requireContext())
+//                Snackbar.make(
+//                    binding.root,
+//                    "Đã tắt thông báo nhé",
+//                    Snackbar.LENGTH_LONG
+//                ).show()
+            }
+        }
+    }
+
+    private fun updateMenu(enabled: Boolean){
+        notificationMenuItem?.setIcon(
+            if(enabled) R.drawable.ic_ring_bell else R.drawable.ic_bell
+        )
     }
 
     private fun setHomeUiState() {
@@ -159,21 +231,6 @@ class HomeFragment : Fragment() {
 //        }
 //    }
 
-    private fun debugWork() {
-        // tạo request one-time
-        val req = OneTimeWorkRequestBuilder<WeatherSyncWorker>().build()
-// enqueue
-        WorkManager.getInstance(requireContext()).enqueue(req)
-        Log.d("DEBUG_WORK", "OneTimeWorkRequest enqueued id=${req.id}")
-
-// observe trạng thái bằng LiveData
-        WorkManager.getInstance(requireContext()).getWorkInfoByIdLiveData(req.id)
-            .observe(viewLifecycleOwner, Observer { info ->
-                if (info == null) return@Observer
-                Log.d("DEBUG_WORK", "WorkInfo id=${info.id} state=${info.state} runAttempt=${info.runAttemptCount} output=${info.outputData}")
-                // nếu FAILED hoặc CANCELLED, log thêm reason (nếu có) trong logcat
-            })
-    }
 
     //nếu trượt lên 100dp thì sẽ ẩn text trong weatherHeader
     private fun setUpScrollChange() {
@@ -216,6 +273,25 @@ class HomeFragment : Fragment() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        lifecycleScope.launch {
+            syncNotificationStateWithSystem()
+        }
+    }
+
+    //xử lý đồng bộ trạng thái thông báo với hệ thống(khi user hủy quyền thông báo từ cài đặt)
+    private suspend fun syncNotificationStateWithSystem() {
+        val granted = isNotificationPermissionGranted()
+        val enabled = homeViewModel.getNotificationEnabledOnce()
+        Log.d("WeatherApplication", "syncNotificationStateWithSystem: granted=$granted, enabled=$enabled")
+        if(!granted && enabled){
+            homeViewModel.setNotificationStatus(false)
+            WorkScheduler.cancel(requireContext())
+            Snackbar.make(binding.root, "Thông báo đã bị tắt trong Cài đặt", Snackbar.LENGTH_LONG).show()
+        }
+    }
+
 
     private fun checkLocationPermissionAndFetch() {
         val fine = ContextCompat.checkSelfPermission(
@@ -239,14 +315,6 @@ class HomeFragment : Fragment() {
         }
     }
 
-    //hỏi quyền lấy vị trí và gửi thông báo thời tiết
-//    private fun requestLocationAndNotificationIfNeeded() {
-//        val perms = mutableListOf(
-//            Manifest.permission.ACCESS_FINE_LOCATION,
-//            Manifest.permission.ACCESS_COARSE_LOCATION
-//        )
-//        permissionLauncher.launch(perms.toTypedArray())
-//    }
 
     private fun fetchDeviceLocationIfNeeded() {
         //lấy vị trí hiện tại của thiết bị để xử lý
@@ -298,29 +366,30 @@ class HomeFragment : Fragment() {
         }
     }
 
-    private fun setMenu() {
-        setUpMenu(R.menu.menu_home) { item ->
-            when (item.itemId) {
-                R.id.btn_add -> {
-                    navController.navigate(R.id.action_homeFragment_to_locationManageFragment)
-                    true
-                }
-
-                R.id.btn_settings -> {
-                    requestNotificationPermissionIfNeeded()
-                    true
-                }
-
-                R.id.btn_assistant -> {
-                    val action = HomeFragmentDirections.actionHomeFragmentToAssistantFragment(sharedViewModel.selectedKey.value?: "")
-                    navController.navigate(action)
-                    true
-                }
-
-                else -> false
-            }
-        }
-    }
+//    private fun setMenu() {
+//        setUpMenu(R.menu.menu_home) { item ->
+//            when (item.itemId) {
+//                R.id.btn_add -> {
+//                    navController.navigate(R.id.action_homeFragment_to_locationManageFragment)
+//                    true
+//                }
+//
+//                R.id.btn_notification_mode -> {
+//                    notificationMenuItem = item
+//                    requestNotificationPermissionIfNeeded()
+//                    true
+//                }
+//
+//                R.id.btn_assistant -> {
+//                    val action = HomeFragmentDirections.actionHomeFragmentToAssistantFragment(sharedViewModel.selectedKey.value?: "")
+//                    navController.navigate(action)
+//                    true
+//                }
+//
+//                else -> false
+//            }
+//        }
+//    }
 
     private fun requestNotificationPermissionIfNeeded() {
         if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU){
@@ -328,36 +397,16 @@ class HomeFragment : Fragment() {
                 //nếu chưa có quyền thì yêu cầu quyền
                 notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
             } else {
-                homeViewModel.setNotificationStatus(!homeViewModel.notificationStatus.value!!)
-                homeViewModel.notificationStatus.observe(viewLifecycleOwner){ status ->
-                    if(status){
-                        //WorkScheduler.schedulePeriodicWork(requireContext())
-                        WorkManager.getInstance(requireContext())
-                            .enqueue(OneTimeWorkRequestBuilder<WeatherSyncWorker>().build())
-                        Snackbar.make(
-                            binding.root,
-                            "Thông báo đã được bật",
-                            Snackbar.LENGTH_LONG
-                        ).show()
-                    } else {
-                        WorkScheduler.cancel(requireContext())
-                        Snackbar.make(
-                            binding.root,
-                            "Đã tắt thông báo",
-                            Snackbar.LENGTH_LONG
-                        ).show()
-                    }
-                }
+                //homeViewModel.setNotificationStatus(!homeViewModel.notificationStatus.value!!)
+                homeViewModel.toggleNotification()
             }
         } else{
             if (!isNotificationPermissionGranted()){
-                if (!isNotificationPermissionGranted()) {
-                    Snackbar.make(
+                Snackbar.make(
                         binding.root,
-                        "Thông báo đang bị tắt. Bạn hãy vào cài đặt để mở thông báo",
-                        Snackbar.LENGTH_LONG
-                    ).show()
-                }
+                "Thông báo đang bị tắt. Bạn hãy vào cài đặt để mở thông báo",
+                Snackbar.LENGTH_LONG
+                ).show()
             }
         }
     }

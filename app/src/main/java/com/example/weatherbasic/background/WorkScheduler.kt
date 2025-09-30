@@ -13,7 +13,7 @@ import java.util.concurrent.TimeUnit
 object WorkScheduler {
     private const val UNIQUE_NAME = "weather_sync_periodic"
 
-    //hàm đăng kí lịch làm việc của workManager(mặc định 30 phút/lần)
+    //hàm đăng kí lịch làm việc của workManager(mặc định 15 phút/lần)
     fun schedulePeriodicWork(context: Context, intervalMinutes: Long = 15) {
         Log.d("WeatherWorkScheduler", "schedulePeriodicWork() called. intervalMinutes=$intervalMinutes")
         //ràng buộc làm việc khi có kết nối mạng và đủ pin

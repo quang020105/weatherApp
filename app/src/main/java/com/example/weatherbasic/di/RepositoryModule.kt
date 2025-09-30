@@ -1,6 +1,7 @@
 package com.example.weatherbasic.di
 
 import android.content.Context
+import androidx.hilt.work.HiltWorker
 import com.example.weatherbasic.data.DataStoreManager
 import com.example.weatherbasic.data.source.repository.LocalRepository
 import com.example.weatherbasic.data.source.repository.LocalRepositoryImpl
@@ -25,7 +26,7 @@ object RepositoryModule {
     fun provideWeatherRepositoryImpl(lrI: LocalRepositoryImpl): LocalRepository = lrI
 
     //dataStore module
-    @Singleton
+//    @Singleton
     @Provides
     fun provideDataStore(@ApplicationContext context: Context) = DataStoreManager(context)
 }
